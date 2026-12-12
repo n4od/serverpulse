@@ -200,9 +200,6 @@
               <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
             </span>
             <span class="font-mono text-[15px] font-semibold tracking-wide text-slate-100">serverpulse</span>
-            <span class="rounded-full border border-emerald-500/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-emerald-400">
-              M4
-            </span>
           </a>
 
           <nav class="flex items-center gap-1">

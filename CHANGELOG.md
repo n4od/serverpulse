@@ -151,6 +151,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `docs/upgrades.md`: upgrade order, compatibility policy, rollback,
   artifact verification, ACME staging/proxy verification and troubleshooting.
 
+## [0.7.1] - 2026-12-12
+
+### Fixed
+
+- Removed the stale milestone badge ("M4") from the dashboard header.
+
 ## [0.7.0] - 2026-12-12
 
 ### Changed
@@ -170,5 +176,6 @@ First tagged release. Will be cut once milestone M0 is verified on Debian,
 Ubuntu and a Red Hat-family distribution.
 
 [Unreleased]: https://github.com/n4od/serverpulse/commits/main
+[0.7.1]: https://github.com/n4od/serverpulse/releases/tag/v0.7.1
 [0.7.0]: https://github.com/n4od/serverpulse/releases/tag/v0.7.0
 [0.1.0]: https://github.com/n4od/serverpulse/releases/tag/v0.1.0

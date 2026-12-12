@@ -16,7 +16,7 @@ and nothing else to run. You can be up and running in a couple of minutes.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Go 1.27+](https://img.shields.io/badge/go-1.27%2B-00ADD8.svg)](go.mod)
 
-> **Current version: v0.7.0.** ServerPulse works well for a handful to a few dozen
+> **Current version: v0.7.1.** ServerPulse works well for a handful to a few dozen
 > servers. It is not yet mature enough to be your *only* monitoring system.
 
 ---
