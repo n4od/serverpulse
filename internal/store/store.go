@@ -22,7 +22,7 @@ import (
 //go:embed migrations/*.sql
 var migrationsFS embed.FS
 
-// Store is a handle to the Tocsin database.
+// Store is a handle to the ServerPulse database.
 type Store struct {
 	db   *sql.DB
 	path string
@@ -33,7 +33,7 @@ type Store struct {
 // A single connection is used deliberately: SQLite allows one writer at a
 // time, and serialising access avoids "database is locked" errors under the
 // hub's write load. Reads are cheap enough that this is not a bottleneck at
-// the fleet sizes Tocsin targets.
+// the fleet sizes ServerPulse targets.
 func Open(path string) (*Store, error) {
 	abs, err := filepath.Abs(path)
 	if err != nil {
@@ -147,7 +147,7 @@ func (s *Store) Migrate(ctx context.Context) error {
 	appliedSet := make(map[string]bool, len(applied))
 	for _, version := range applied {
 		if !known[version] {
-			return fmt.Errorf("database schema %q is newer than this binary; upgrade tocsin instead of downgrading", version)
+			return fmt.Errorf("database schema %q is newer than this binary; upgrade serverpulse instead of downgrading", version)
 		}
 		appliedSet[version] = true
 	}

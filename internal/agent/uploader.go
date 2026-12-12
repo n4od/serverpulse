@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
+	"github.com/n4od/serverpulse/internal/ingest"
 )
 
 const (
@@ -188,7 +188,7 @@ func (u *uploader) send(ctx context.Context, samples []ingest.Sample) error {
 	req.Header.Set("Authorization", "Bearer "+u.token)
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Content-Encoding", "gzip")
-	req.Header.Set("User-Agent", "tocsin-agent/"+u.version)
+	req.Header.Set("User-Agent", "serverpulse-agent/"+u.version)
 
 	resp, err := u.client.Do(req)
 	if err != nil {

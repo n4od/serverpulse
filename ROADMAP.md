@@ -1,6 +1,6 @@
 # Roadmap
 
-Tocsin ships in small, verifiable milestones. Each milestone has a version, a
+ServerPulse ships in small, verifiable milestones. Each milestone has a version, a
 theme and acceptance criteria. A box is only checked when the behaviour is
 tested and documented.
 
@@ -14,7 +14,7 @@ Theme: a runnable, installable skeleton that is safe to build on.
 
 - [x] Go module, CLI with `hub`, `agent`, `all-in-one`, `run`, `health`,
       `version` commands
-- [x] YAML + `TOCSIN_*` env + flag configuration with strict validation
+- [x] YAML + `SERVERPULSE_*` env + flag configuration with strict validation
 - [x] Structured logging (`text`/`json`), graceful shutdown, request IDs
 - [x] Embedded SQLite with WAL, foreign keys and versioned migrations
 - [x] Initial schema: nodes, users, sessions, settings, audit log, metrics
@@ -22,7 +22,7 @@ Theme: a runnable, installable skeleton that is safe to build on.
 - [x] Host collector: CPU total/per-core, load, RAM/swap, disks, disk I/O,
       network counters, uptime, OS info
 - [x] Embedded status dashboard with live health and host snapshot
-- [x] `/healthz` and `tocsin health` for Docker/systemd probes
+- [x] `/healthz` and `serverpulse health` for Docker/systemd probes
 - [x] Security headers, panic recovery, request logging
 - [x] Hardened systemd unit and idempotent installer with checksum
       verification
@@ -32,7 +32,7 @@ Theme: a runnable, installable skeleton that is safe to build on.
 - [x] README, ROADMAP, CHANGELOG, CONTRIBUTING, SECURITY, architecture and
       configuration docs
 
-**Exit criteria:** `make test` passes; `tocsin all-in-one` serves a dashboard;
+**Exit criteria:** `make test` passes; `serverpulse all-in-one` serves a dashboard;
 `--help`, `version` and `health` work; a tagged release produces linux/amd64,
 linux/arm64 and linux/armv7 archives with checksums.
 
@@ -46,7 +46,7 @@ Theme: agents actually report to a hub, and data survives restarts.
       payload limits
 - [x] Per-node bearer tokens stored as SHA-256 hashes and looked up by hash;
       tokens are shown once and can be rotated
-- [x] Node enrollment and management with `tocsin node add|list|token|remove`
+- [x] Node enrollment and management with `serverpulse node add|list|token|remove`
 - [x] Agent spool (bounded, on disk, one file per sample) for hub outages
 - [x] Batched inserts inside a single transaction; retry with exponential
       backoff and jitter
@@ -133,7 +133,7 @@ two intervals and auto-resolves on return; a CPU rule fires only after its
 Theme: the boring work that makes it trustworthy.
 
 - [x] ACME staging mode, domain validation and proxy-mode docs
-- [x] Backup/restore commands for SQLite (`tocsin backup`)
+- [x] Backup/restore commands for SQLite (`serverpulse backup`)
 - [x] Migration safety checks and a pre-migration backup
 - [x] Public status page at `/status` (read-only, cacheable)
 - [x] Load test at 50 nodes × 10s resolution; document the ceiling
@@ -146,8 +146,20 @@ Theme: the boring work that makes it trustworthy.
 memory; restore from backup reproduces the dashboard; documented limits match
 measurements.
 
-**Before tagging:** run the 24-hour soak (`TOCSIN_LOADTEST_DURATION=24h make
+**Before tagging:** run the 24-hour soak (`SERVERPULSE_LOADTEST_DURATION=24h make
 loadtest`) and complete one real-domain ACME issuance via `tls.acme_staging`.
+
+---
+
+## v0.7.0 — ServerPulse rebrand ✅
+
+Theme: own the name.
+
+- [x] Rename the project, module, binary, service, config and data paths, and
+      the `SERVERPULSE_*` environment prefix
+- [x] New README banner, install banner and architecture diagram
+- [x] GitHub social preview card
+- [x] Publish `v0.7.0` binaries and `ghcr.io/n4od/serverpulse`
 
 ---
 
@@ -181,7 +193,7 @@ under two minutes; every install path in the README is tested in CI.
 
 ## Explicit non-goals
 
-Tocsin is not an APM, a log aggregation platform, a Kubernetes operator, or a
+ServerPulse is not an APM, a log aggregation platform, a Kubernetes operator, or a
 Prometheus replacement. Keeping the binary small and the setup short is a
 feature; proposals that require a second service are usually out of scope.
 

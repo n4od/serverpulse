@@ -1,6 +1,6 @@
 # Architecture
 
-This document explains how Tocsin is put together and why. It is the place to
+This document explains how ServerPulse is put together and why. It is the place to
 look before changing the storage layer, adding an endpoint or implementing a
 roadmap milestone.
 
@@ -20,11 +20,11 @@ Non-goals are listed in [ROADMAP.md](../ROADMAP.md).
 ## Process model
 
 ```
-tocsin hub        ── HTTP server + storage + (later) alert engine
-tocsin agent      ── collector loop + uploader
-tocsin all-in-one ── both, in one process, sharing the store
-tocsin run        ── reads `mode` from the config file (systemd entrypoint)
-tocsin health     ── loopback probe against /healthz
+serverpulse hub        ── HTTP server + storage + (later) alert engine
+serverpulse agent      ── collector loop + uploader
+serverpulse all-in-one ── both, in one process, sharing the store
+serverpulse run        ── reads `mode` from the config file (systemd entrypoint)
+serverpulse health     ── loopback probe against /healthz
 ```
 
 The mode is chosen by the subcommand, except `run`, which uses the config.
@@ -147,17 +147,17 @@ not run.
 
 ### Backup and restore
 
-`tocsin backup` takes an online-consistent snapshot with
-`VACUUM INTO` rather than copying `tocsin.db`, `-wal` and `-shm` separately.
+`serverpulse backup` takes an online-consistent snapshot with
+`VACUUM INTO` rather than copying `serverpulse.db`, `-wal` and `-shm` separately.
 The snapshot is written to a temporary file and renamed into place, so an
 interrupted backup never leaves a truncated file under the final name. The
-default destination is `<data-dir>/backups/tocsin-<timestamp>.db`.
+default destination is `<data-dir>/backups/serverpulse-<timestamp>.db`.
 
-`tocsin check` opens the database read-only, runs `PRAGMA integrity_check`, and
+`serverpulse check` opens the database read-only, runs `PRAGMA integrity_check`, and
 prints the schema version plus node and sample counts. It is safe against a
 running hub.
 
-`tocsin restore` verifies the candidate with the same read-only check, refuses
+`serverpulse restore` verifies the candidate with the same read-only check, refuses
 to run while WAL files indicate the database is in use, snapshots the database
 being replaced (unless `--no-backup`), atomically swaps the file, removes stale
 WAL/SHM files and applies any migrations the snapshot predates.
@@ -259,7 +259,7 @@ grace window, so it also fires before the presence job flips the node status
 and auto-resolves on the next report.
 
 A dead-man's switch sends a periodic heartbeat to an external endpoint so the
-absence of Tocsin is itself detectable.
+absence of ServerPulse is itself detectable.
 
 ## Security model
 

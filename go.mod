@@ -1,4 +1,4 @@
-module github.com/n4od/tocsin-server-monitoring
+module github.com/n4od/serverpulse
 
 go 1.27.4
 

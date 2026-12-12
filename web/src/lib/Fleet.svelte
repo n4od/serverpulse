@@ -97,7 +97,7 @@
         Register a server on the hub, then point its agent at this instance.
       </p>
       <pre
-        class="mx-auto mt-5 w-fit overflow-x-auto rounded-lg border border-slate-800 bg-slate-950/80 px-4 py-3 text-left font-mono text-xs text-emerald-300">sudo -u tocsin tocsin node add web-1</pre>
+        class="mx-auto mt-5 w-fit overflow-x-auto rounded-lg border border-slate-800 bg-slate-950/80 px-4 py-3 text-left font-mono text-xs text-emerald-300">sudo -u serverpulse serverpulse node add web-1</pre>
       <button
         type="button"
         onclick={() => (enrolling = true)}

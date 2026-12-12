@@ -15,11 +15,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/alerts"
-	"github.com/n4od/tocsin-server-monitoring/internal/auth"
-	"github.com/n4od/tocsin-server-monitoring/internal/config"
-	"github.com/n4od/tocsin-server-monitoring/internal/server"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/alerts"
+	"github.com/n4od/serverpulse/internal/auth"
+	"github.com/n4od/serverpulse/internal/config"
+	"github.com/n4od/serverpulse/internal/server"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 // testEnv is a hub with a bootstrapped administrator and a cookie-jar client.
@@ -49,7 +49,7 @@ func newBareEnv(t *testing.T, mutate ...func(*config.Config)) *testEnv {
 	t.Helper()
 
 	dir := t.TempDir()
-	st, err := store.Open(filepath.Join(dir, "tocsin.db"))
+	st, err := store.Open(filepath.Join(dir, "serverpulse.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -224,7 +224,7 @@ func TestMeta(t *testing.T) {
 	}
 	var payload map[string]any
 	decode(t, body, &payload)
-	if payload["name"] != "tocsin" {
+	if payload["name"] != "serverpulse" {
 		t.Fatalf("name = %v", payload["name"])
 	}
 	if payload["mode"] != "hub" {
@@ -255,7 +255,7 @@ func TestDashboardAndSecurityHeaders(t *testing.T) {
 	if status != http.StatusOK {
 		t.Fatalf("status = %d", status)
 	}
-	if !strings.Contains(string(body), "Tocsin") {
+	if !strings.Contains(string(body), "ServerPulse") {
 		t.Fatal("dashboard HTML missing title")
 	}
 	if got := headers.Get("X-Content-Type-Options"); got != "nosniff" {
@@ -276,7 +276,7 @@ func TestSPAFallback(t *testing.T) {
 	if status != http.StatusOK {
 		t.Fatalf("status = %d", status)
 	}
-	if !strings.Contains(string(body), "Tocsin") {
+	if !strings.Contains(string(body), "ServerPulse") {
 		t.Fatal("expected index.html fallback")
 	}
 }

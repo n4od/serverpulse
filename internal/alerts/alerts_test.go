@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/ingest"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 func TestAdvanceStateMachine(t *testing.T) {
@@ -513,7 +513,7 @@ func TestMaintenanceWindowSuppressesDelivery(t *testing.T) {
 func TestDeadmanHeartbeat(t *testing.T) {
 	var hits atomic.Int32
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if got := r.Header.Get("X-Tocsin-Hub"); got != "https://hub.example.com" {
+		if got := r.Header.Get("X-ServerPulse-Hub"); got != "https://hub.example.com" {
 			t.Errorf("hub header = %q", got)
 		}
 		hits.Add(1)
@@ -535,7 +535,7 @@ func TestDeadmanHeartbeat(t *testing.T) {
 
 func newTestStore(t *testing.T) *store.Store {
 	t.Helper()
-	st, err := store.Open(filepath.Join(t.TempDir(), "tocsin.db"))
+	st, err := store.Open(filepath.Join(t.TempDir(), "serverpulse.db"))
 	if err != nil {
 		t.Fatal(err)
 	}

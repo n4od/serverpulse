@@ -1,6 +1,6 @@
 # Upgrades, rollback and compatibility
 
-Tocsin is pre-1.0, so interfaces can still change. This page is the contract for
+ServerPulse is pre-1.0, so interfaces can still change. This page is the contract for
 a safe upgrade: what is stable, how to move between versions, and how to get
 back if something goes wrong.
 
@@ -12,8 +12,8 @@ back if something goes wrong.
 | Dashboard API | Unversioned `/api/v1/...` responses may add fields in a minor release; existing fields keep their meaning until a major version. |
 | Configuration | YAML keys are strict: an unknown key is an error, not a silent typo. New keys are optional with documented defaults. |
 | Database schema | Migrations run forward only. A database that records a migration newer than the binary is refused rather than downgraded. |
-| Restore | `tocsin restore` accepts any snapshot whose schema is not newer than the binary, and migrates older snapshots forward. |
-| CLI | Commands and flags shown in `tocsin help` are stable within a minor release. |
+| Restore | `serverpulse restore` accepts any snapshot whose schema is not newer than the binary, and migrates older snapshots forward. |
+| CLI | Commands and flags shown in `serverpulse help` are stable within a minor release. |
 
 Pre-1.0 releases may still break these rules when necessary; the changelog
 calls it out. Pin a version in production and upgrade deliberately.
@@ -24,21 +24,21 @@ calls it out. Pin a version in production and upgrade deliberately.
 2. Take an online backup while the hub keeps running:
 
    ```bash
-   sudo -u tocsin tocsin backup --data-dir /var/lib/tocsin
+   sudo -u serverpulse serverpulse backup --data-dir /var/lib/serverpulse
    ```
 
-   The default destination is `/var/lib/tocsin/backups/`, named with a UTC
+   The default destination is `/var/lib/serverpulse/backups/`, named with a UTC
    timestamp. Copy it off the host if the upgrade is significant.
 3. Check the current database:
 
    ```bash
-   sudo -u tocsin tocsin check --data-dir /var/lib/tocsin
+   sudo -u serverpulse serverpulse check --data-dir /var/lib/serverpulse
    ```
 
    It runs `PRAGMA integrity_check` read-only and prints the schema version,
    node count and sample count.
 4. Keep the previous binary. The installer writes to a fixed path, so copy it
-   aside (`cp /usr/local/bin/tocsin /usr/local/bin/tocsin.prev`) or note the
+   aside (`cp /usr/local/bin/serverpulse /usr/local/bin/serverpulse.prev`) or note the
    release tag you can reinstall.
 
 ## Upgrading
@@ -48,15 +48,15 @@ versions, but an older hub rejects a newer agent.
 
 ```bash
 # Hub
-sudo systemctl stop tocsin
-sudo /path/to/install.sh          # or replace /usr/local/bin/tocsin
-sudo systemctl start tocsin
-sudo tocsin health
+sudo systemctl stop serverpulse
+sudo /path/to/install.sh          # or replace /usr/local/bin/serverpulse
+sudo systemctl start serverpulse
+sudo serverpulse health
 
 # Each agent, one at a time
-sudo systemctl stop tocsin-agent
+sudo systemctl stop serverpulse-agent
 sudo /path/to/install.sh
-sudo systemctl start tocsin-agent
+sudo systemctl start serverpulse-agent
 ```
 
 On startup the hub:
@@ -68,11 +68,11 @@ On startup the hub:
 4. Aborts the upgrade if the snapshot cannot be written.
 5. Applies migrations in a transaction and starts serving.
 
-Watch `journalctl -u tocsin -f` during the first start. A successful start logs
+Watch `journalctl -u serverpulse -f` during the first start. A successful start logs
 the schema version; a failed migration leaves the pre-migration snapshot in
 place and exits non-zero.
 
-`tocsin check` after the upgrade should report the new schema version.
+`serverpulse check` after the upgrade should report the new schema version.
 
 ## Rolling back
 
@@ -80,16 +80,16 @@ Rollback means restoring the pre-upgrade database, not just the old binary:
 the previous binary cannot open a schema it does not know.
 
 ```bash
-sudo systemctl stop tocsin
+sudo systemctl stop serverpulse
 
 # Reinstall the previous binary first.
-sudo cp /usr/local/bin/tocsin.prev /usr/local/bin/tocsin
+sudo cp /usr/local/bin/serverpulse.prev /usr/local/bin/serverpulse
 
 # Then restore the snapshot taken before the upgrade.
-sudo -u tocsin tocsin restore --force /var/lib/tocsin/backups/pre-migration-20261207T030000Z.db
+sudo -u serverpulse serverpulse restore --force /var/lib/serverpulse/backups/pre-migration-20261207T030000Z.db
 
-sudo systemctl start tocsin
-sudo tocsin health
+sudo systemctl start serverpulse
+sudo serverpulse health
 ```
 
 `restore` verifies the snapshot with `PRAGMA integrity_check`, refuses to run
@@ -100,7 +100,7 @@ the file atomically before applying any migrations the snapshot predates.
 If the hub will not start after a rollback, run:
 
 ```bash
-sudo -u tocsin tocsin check --data-dir /var/lib/tocsin
+sudo -u serverpulse serverpulse check --data-dir /var/lib/serverpulse
 ```
 
 It prints the schema version the binary sees without modifying anything.
@@ -109,38 +109,38 @@ It prints the schema version the binary sees without modifying anything.
 
 Every release publishes:
 
-- `tocsin_<version>_<os>_<arch>.tar.gz` archives
-- `tocsin_<version>_checksums.txt` (SHA-256)
-- `tocsin_<version>_checksums.txt.sigstore.json` (cosign keyless signature)
+- `serverpulse_<version>_<os>_<arch>.tar.gz` archives
+- `serverpulse_<version>_checksums.txt` (SHA-256)
+- `serverpulse_<version>_checksums.txt.sigstore.json` (cosign keyless signature)
 - `*.sbom.json` SPDX documents (one per archive)
 
 Checksum:
 
 ```bash
-sha256sum -c tocsin_0.6.0_checksums.txt
+sha256sum -c serverpulse_0.6.0_checksums.txt
 ```
 
 Signature (requires [cosign](https://docs.sigstore.dev/cosign/installation/)):
 
 ```bash
 cosign verify-blob \
-  --certificate-identity-regexp 'https://github.com/n4od/tocsin-server-monitoring/.github/workflows/release.yml@refs/tags/.*' \
+  --certificate-identity-regexp 'https://github.com/n4od/serverpulse/.github/workflows/release.yml@refs/tags/.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --bundle tocsin_0.6.0_checksums.txt.sigstore.json \
-  tocsin_0.6.0_checksums.txt
+  --bundle serverpulse_0.6.0_checksums.txt.sigstore.json \
+  serverpulse_0.6.0_checksums.txt
 ```
 
 SBOM:
 
 ```bash
-syft convert tocsin_0.6.0_linux_amd64.tar.gz.sbom.json -o table
+syft convert serverpulse_0.6.0_linux_amd64.tar.gz.sbom.json -o table
 # or inspect the JSON directly
-jq '.packages[] | {name, version}' tocsin_0.6.0_linux_amd64.tar.gz.sbom.json
+jq '.packages[] | {name, version}' serverpulse_0.6.0_linux_amd64.tar.gz.sbom.json
 ```
 
-Container images on `ghcr.io/n4od/tocsin-server-monitoring` carry SBOM and provenance
+Container images on `ghcr.io/n4od/serverpulse` carry SBOM and provenance
 attestations; inspect them with
-`docker buildx imagetools inspect ghcr.io/n4od/tocsin-server-monitoring:<version>`.
+`docker buildx imagetools inspect ghcr.io/n4od/serverpulse:<version>`.
 
 ## ACME verification
 
@@ -166,12 +166,12 @@ tls:
 ```
 
 ```bash
-sudo systemctl restart tocsin
-journalctl -u tocsin -n 50 --no-pager
+sudo systemctl restart serverpulse
+journalctl -u serverpulse -n 50 --no-pager
 ```
 
 A successful issue logs `automatic TLS enabled` and the certificate appears in
-`/var/lib/tocsin/acme-staging/monitor.example.com`. Browsers will warn about the
+`/var/lib/serverpulse/acme-staging/monitor.example.com`. Browsers will warn about the
 staging CA — that is expected. Confirm the certificate subject:
 
 ```bash
@@ -187,7 +187,7 @@ tls:
 ```
 
 Restart. The production certificate is cached separately in
-`/var/lib/tocsin/acme/`, so a staging certificate is never reused by mistake.
+`/var/lib/serverpulse/acme/`, so a staging certificate is never reused by mistake.
 
 If issuance fails, check in this order:
 
@@ -251,5 +251,5 @@ listener directly to the internet.
 | `apply migrations: ...` | A migration failed; the transaction rolled back | Keep the pre-migration snapshot, report the error, restore if needed |
 | `pre-migration backup: ...` | The snapshot could not be written | Free disk space and fix permissions; the hub refuses to migrate without a backup |
 | `database is in use` during restore | WAL/SHM files exist or the hub is running | Stop the service and retry |
-| Hub starts but agents fail with 401 | Token rotated or agent config is stale | Re-enrol with `tocsin node add` and update the agent |
+| Hub starts but agents fail with 401 | Token rotated or agent config is stale | Re-enrol with `serverpulse node add` and update the agent |
 | Agents fail with `unsupported version` | Agent is newer than the hub | Upgrade the hub first |

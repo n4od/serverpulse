@@ -13,7 +13,7 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 const defaultTemplate = `{{.Emoji}} [{{.Severity}}] {{.Title}}
@@ -117,7 +117,7 @@ func (e *Engine) SendTest(ctx context.Context, channelID string) error {
 		NodeName:  "test-node",
 		Severity:  store.SeverityInfo,
 		Status:    store.IncidentOpen,
-		Title:     "Test notification from Tocsin",
+		Title:     "Test notification from ServerPulse",
 		Summary:   "If you can read this, the channel works.",
 		StartedAt: e.now().Unix(),
 	}
@@ -237,9 +237,9 @@ func (e *Engine) postJSON(ctx context.Context, endpoint, secret string, payload 
 		return err
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "tocsin")
+	req.Header.Set("User-Agent", "serverpulse")
 	if secret != "" {
-		req.Header.Set("X-Tocsin-Secret", secret)
+		req.Header.Set("X-ServerPulse-Secret", secret)
 	}
 	return e.do(req)
 }
@@ -271,9 +271,9 @@ func (e *Engine) sendHeartbeat(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "tocsin")
+	req.Header.Set("User-Agent", "serverpulse")
 	if e.opts.HubURL != "" {
-		req.Header.Set("X-Tocsin-Hub", e.opts.HubURL)
+		req.Header.Set("X-ServerPulse-Hub", e.opts.HubURL)
 	}
 	return e.do(req)
 }

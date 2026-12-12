@@ -9,19 +9,19 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 const maintenanceTimeout = 10 * time.Minute
 
-// backupCommand implements "tocsin backup".
+// backupCommand implements "serverpulse backup".
 func backupCommand(args []string) error {
-	fs := flag.NewFlagSet("tocsin backup", flag.ContinueOnError)
+	fs := flag.NewFlagSet("serverpulse backup", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 	common := &commonFlags{}
 	common.register(fs)
 	var out string
-	fs.StringVar(&out, "out", "", "backup file (default: <data-dir>/backups/tocsin-<timestamp>.db)")
+	fs.StringVar(&out, "out", "", "backup file (default: <data-dir>/backups/serverpulse-<timestamp>.db)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -41,7 +41,7 @@ func backupCommand(args []string) error {
 	}
 	if out == "" {
 		out = filepath.Join(cfg.DataDir, "backups",
-			"tocsin-"+time.Now().UTC().Format("20060102T150405Z")+".db")
+			"serverpulse-"+time.Now().UTC().Format("20060102T150405Z")+".db")
 	}
 
 	st, err := store.Open(cfg.DBPath())
@@ -77,9 +77,9 @@ func backupCommand(args []string) error {
 	return nil
 }
 
-// restoreCommand implements "tocsin restore".
+// restoreCommand implements "serverpulse restore".
 func restoreCommand(args []string) error {
-	fs := flag.NewFlagSet("tocsin restore", flag.ContinueOnError)
+	fs := flag.NewFlagSet("serverpulse restore", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 	common := &commonFlags{}
 	common.register(fs)
@@ -90,7 +90,7 @@ func restoreCommand(args []string) error {
 		return err
 	}
 	if fs.NArg() != 1 {
-		return errors.New("usage: tocsin restore [--force] [--no-backup] FILE")
+		return errors.New("usage: serverpulse restore [--force] [--no-backup] FILE")
 	}
 	src := fs.Arg(0)
 
@@ -162,9 +162,9 @@ func snapshotCurrent(ctx context.Context, dbPath, dest string) error {
 	return st.BackupTo(ctx, dest)
 }
 
-// checkCommand implements "tocsin check".
+// checkCommand implements "serverpulse check".
 func checkCommand(args []string) error {
-	fs := flag.NewFlagSet("tocsin check", flag.ContinueOnError)
+	fs := flag.NewFlagSet("serverpulse check", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 	common := &commonFlags{}
 	common.register(fs)

@@ -18,25 +18,25 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/auth"
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
+	"github.com/n4od/serverpulse/internal/auth"
+	"github.com/n4od/serverpulse/internal/ingest"
 )
 
 // TestLoadFiftyNodes is an opt-in soak/load harness. Normal `go test` runs skip
 // it; run it with:
 //
-//	TOCSIN_LOADTEST=1 go test ./internal/server -run TestLoadFiftyNodes -v -timeout 30m
+//	SERVERPULSE_LOADTEST=1 go test ./internal/server -run TestLoadFiftyNodes -v -timeout 30m
 //
-// TOCSIN_LOADTEST_NODES, _INTERVAL and _DURATION override the defaults. A
-// 24-hour run is TOCSIN_LOADTEST_DURATION=24h.
+// SERVERPULSE_LOADTEST_NODES, _INTERVAL and _DURATION override the defaults. A
+// 24-hour run is SERVERPULSE_LOADTEST_DURATION=24h.
 func TestLoadFiftyNodes(t *testing.T) {
-	if os.Getenv("TOCSIN_LOADTEST") == "" {
-		t.Skip("set TOCSIN_LOADTEST=1 to run the 50-node load test")
+	if os.Getenv("SERVERPULSE_LOADTEST") == "" {
+		t.Skip("set SERVERPULSE_LOADTEST=1 to run the 50-node load test")
 	}
 
-	nodes := envInt(t, "TOCSIN_LOADTEST_NODES", 50)
-	interval := envDuration(t, "TOCSIN_LOADTEST_INTERVAL", 10*time.Second)
-	duration := envDuration(t, "TOCSIN_LOADTEST_DURATION", 2*time.Minute)
+	nodes := envInt(t, "SERVERPULSE_LOADTEST_NODES", 50)
+	interval := envDuration(t, "SERVERPULSE_LOADTEST_INTERVAL", 10*time.Second)
+	duration := envDuration(t, "SERVERPULSE_LOADTEST_DURATION", 2*time.Minute)
 
 	e := newBareEnv(t)
 	ctx, cancel := context.WithTimeout(context.Background(), duration+30*time.Second)

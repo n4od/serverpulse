@@ -199,7 +199,7 @@
               <span class="absolute inset-0 rounded-full border-2 border-emerald-400 shadow-[0_0_16px_rgba(77,216,176,0.35)]"></span>
               <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
             </span>
-            <span class="font-mono text-[15px] font-semibold tracking-wide text-slate-100">tocsin</span>
+            <span class="font-mono text-[15px] font-semibold tracking-wide text-slate-100">serverpulse</span>
             <span class="rounded-full border border-emerald-500/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-emerald-400">
               M4
             </span>
@@ -306,7 +306,7 @@
 
     <footer class="border-t border-slate-800/70">
       <div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 py-5 font-mono text-[11px] text-slate-600 sm:px-6">
-        <span>tocsin · MIT licensed</span>
+        <span>serverpulse · MIT licensed</span>
         <span>hub · agent · all-in-one</span>
       </div>
     </footer>

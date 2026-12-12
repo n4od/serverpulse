@@ -1,7 +1,7 @@
 # Container configuration. The image listens on all interfaces so Docker can
 # publish the port; only publish it on loopback or behind a reverse proxy.
 mode: all-in-one
-data_dir: /var/lib/tocsin
+data_dir: /var/lib/serverpulse
 listen: 0.0.0.0:8080
 log_level: info
 log_format: json

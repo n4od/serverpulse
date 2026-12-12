@@ -41,7 +41,7 @@
       <span class="absolute inset-0 rounded-full border-2 border-emerald-400 shadow-[0_0_16px_rgba(77,216,176,0.35)]"></span>
       <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
     </span>
-    <span class="font-mono text-lg font-semibold tracking-wide text-slate-100">tocsin</span>
+    <span class="font-mono text-lg font-semibold tracking-wide text-slate-100">serverpulse</span>
   </div>
 
   <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">

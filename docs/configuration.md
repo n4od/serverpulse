@@ -1,57 +1,57 @@
 # Configuration reference
 
-Tocsin reads configuration from, in order of precedence:
+ServerPulse reads configuration from, in order of precedence:
 
 1. built-in defaults
-2. a YAML file (`--config`, `/etc/tocsin/config.yaml`, then `./tocsin.yaml`)
-3. `TOCSIN_*` environment variables
+2. a YAML file (`--config`, `/etc/serverpulse/config.yaml`, then `./serverpulse.yaml`)
+3. `SERVERPULSE_*` environment variables
 4. command-line flags (`--listen`, `--data-dir`, `--log-level`, ...)
 
 Unknown YAML keys are rejected. That is deliberate: a typo should fail at
 startup, not silently do nothing.
 
-The subcommand normally decides the mode. `tocsin run` uses the `mode` key,
+The subcommand normally decides the mode. `serverpulse run` uses the `mode` key,
 which is what the systemd unit invokes.
 
 ## Keys
 
 | Key | Env | Default | Notes |
 |---|---|---|---|
-| `mode` | `TOCSIN_MODE` | `all-in-one` | `hub`, `agent`, `all-in-one` |
-| `data_dir` | `TOCSIN_DATA_DIR` | `/var/lib/tocsin` | Created with mode `0750` |
-| `listen` | `TOCSIN_LISTEN` | `127.0.0.1:8080` | Required outside agent mode |
-| `public_url` | `TOCSIN_PUBLIC_URL` | empty | Used in generated install commands |
-| `log_level` | `TOCSIN_LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
-| `log_format` | `TOCSIN_LOG_FORMAT` | `text` | `text` or `json` |
-| `tls.enabled` | `TOCSIN_TLS_ENABLED` | `false` | Serve HTTPS |
-| `tls.acme` | `TOCSIN_TLS_ACME` | `false` | Obtain a certificate automatically |
-| `tls.acme_staging` | `TOCSIN_TLS_ACME_STAGING` | `false` | Use Let's Encrypt staging (verification only) |
-| `tls.domain` | `TOCSIN_TLS_DOMAIN` | empty | Required with ACME |
-| `tls.email` | `TOCSIN_TLS_EMAIL` | empty | Optional ACME account email |
-| `tls.cert_file` | `TOCSIN_TLS_CERT_FILE` | empty | Required without ACME |
-| `tls.key_file` | `TOCSIN_TLS_KEY_FILE` | empty | Required without ACME |
-| `tls.min_version` | `TOCSIN_TLS_MIN_VERSION` | `1.2` | `1.2` or `1.3` |
-| `agent.hub_url` | `TOCSIN_AGENT_HUB_URL` | empty | Required in agent mode |
-| `agent.token` | `TOCSIN_AGENT_TOKEN` | empty | Created by `tocsin node add` |
-| `agent.interval` | `TOCSIN_AGENT_INTERVAL` | `10s` | Minimum `1s` |
-| `agent.request_timeout` | `TOCSIN_AGENT_REQUEST_TIMEOUT` | `15s` | Minimum `1s` |
-| `agent.insecure_skip_verify` | `TOCSIN_AGENT_INSECURE_SKIP_VERIFY` | `false` | Testing only |
-| `agent.buffer_max_samples` | `TOCSIN_AGENT_BUFFER_MAX_SAMPLES` | `8640` | On-disk outage buffer (24h at 10s) |
-| `hub.offline_after` | `TOCSIN_HUB_OFFLINE_AFTER` | `60s` | Silence before a node is marked offline |
-| `alerts.evaluate_every` | `TOCSIN_ALERTS_EVALUATE_EVERY` | `15s` | Rule evaluation cadence (5s–1h) |
-| `alerts.quiet_hours` | `TOCSIN_ALERTS_QUIET_HOURS` | empty | Local-time window such as `22:00-07:00` |
-| `alerts.deadman_url` | `TOCSIN_ALERTS_DEADMAN_URL` | empty | External heartbeat endpoint |
-| `alerts.deadman_every` | `TOCSIN_ALERTS_DEADMAN_EVERY` | `60s` | Heartbeat interval (10s–24h) |
-| `auth.session_ttl` | `TOCSIN_AUTH_SESSION_TTL` | `168h` (7d) | Absolute browser session lifetime |
-| `auth.bootstrap_ttl` | `TOCSIN_AUTH_BOOTSTRAP_TTL` | `24h` | First-run setup token lifetime |
-| `auth.login_max_attempts` | `TOCSIN_AUTH_LOGIN_MAX_ATTEMPTS` | `5` | Failures before lockout; `0` disables |
-| `auth.login_window` | `TOCSIN_AUTH_LOGIN_WINDOW` | `15m` | Window in which failures are counted |
-| `auth.lockout` | `TOCSIN_AUTH_LOCKOUT` | `15m` | How long a locked account/IP waits |
-| `retention.raw` | `TOCSIN_RETENTION_RAW` | `48h` | Must be < `retention.minute` |
-| `retention.minute` | `TOCSIN_RETENTION_MINUTE` | `720h` (30d) | Must be < `retention.hour` |
-| `retention.hour` | `TOCSIN_RETENTION_HOUR` | `8760h` (1y) | Long-term history |
-| `status.enabled` | `TOCSIN_STATUS_ENABLED` | `false` | Public read-only `/status` page |
-| `status.title` | `TOCSIN_STATUS_TITLE` | `Service status` | Page heading (max 120 characters) |
+| `mode` | `SERVERPULSE_MODE` | `all-in-one` | `hub`, `agent`, `all-in-one` |
+| `data_dir` | `SERVERPULSE_DATA_DIR` | `/var/lib/serverpulse` | Created with mode `0750` |
+| `listen` | `SERVERPULSE_LISTEN` | `127.0.0.1:8080` | Required outside agent mode |
+| `public_url` | `SERVERPULSE_PUBLIC_URL` | empty | Used in generated install commands |
+| `log_level` | `SERVERPULSE_LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
+| `log_format` | `SERVERPULSE_LOG_FORMAT` | `text` | `text` or `json` |
+| `tls.enabled` | `SERVERPULSE_TLS_ENABLED` | `false` | Serve HTTPS |
+| `tls.acme` | `SERVERPULSE_TLS_ACME` | `false` | Obtain a certificate automatically |
+| `tls.acme_staging` | `SERVERPULSE_TLS_ACME_STAGING` | `false` | Use Let's Encrypt staging (verification only) |
+| `tls.domain` | `SERVERPULSE_TLS_DOMAIN` | empty | Required with ACME |
+| `tls.email` | `SERVERPULSE_TLS_EMAIL` | empty | Optional ACME account email |
+| `tls.cert_file` | `SERVERPULSE_TLS_CERT_FILE` | empty | Required without ACME |
+| `tls.key_file` | `SERVERPULSE_TLS_KEY_FILE` | empty | Required without ACME |
+| `tls.min_version` | `SERVERPULSE_TLS_MIN_VERSION` | `1.2` | `1.2` or `1.3` |
+| `agent.hub_url` | `SERVERPULSE_AGENT_HUB_URL` | empty | Required in agent mode |
+| `agent.token` | `SERVERPULSE_AGENT_TOKEN` | empty | Created by `serverpulse node add` |
+| `agent.interval` | `SERVERPULSE_AGENT_INTERVAL` | `10s` | Minimum `1s` |
+| `agent.request_timeout` | `SERVERPULSE_AGENT_REQUEST_TIMEOUT` | `15s` | Minimum `1s` |
+| `agent.insecure_skip_verify` | `SERVERPULSE_AGENT_INSECURE_SKIP_VERIFY` | `false` | Testing only |
+| `agent.buffer_max_samples` | `SERVERPULSE_AGENT_BUFFER_MAX_SAMPLES` | `8640` | On-disk outage buffer (24h at 10s) |
+| `hub.offline_after` | `SERVERPULSE_HUB_OFFLINE_AFTER` | `60s` | Silence before a node is marked offline |
+| `alerts.evaluate_every` | `SERVERPULSE_ALERTS_EVALUATE_EVERY` | `15s` | Rule evaluation cadence (5s–1h) |
+| `alerts.quiet_hours` | `SERVERPULSE_ALERTS_QUIET_HOURS` | empty | Local-time window such as `22:00-07:00` |
+| `alerts.deadman_url` | `SERVERPULSE_ALERTS_DEADMAN_URL` | empty | External heartbeat endpoint |
+| `alerts.deadman_every` | `SERVERPULSE_ALERTS_DEADMAN_EVERY` | `60s` | Heartbeat interval (10s–24h) |
+| `auth.session_ttl` | `SERVERPULSE_AUTH_SESSION_TTL` | `168h` (7d) | Absolute browser session lifetime |
+| `auth.bootstrap_ttl` | `SERVERPULSE_AUTH_BOOTSTRAP_TTL` | `24h` | First-run setup token lifetime |
+| `auth.login_max_attempts` | `SERVERPULSE_AUTH_LOGIN_MAX_ATTEMPTS` | `5` | Failures before lockout; `0` disables |
+| `auth.login_window` | `SERVERPULSE_AUTH_LOGIN_WINDOW` | `15m` | Window in which failures are counted |
+| `auth.lockout` | `SERVERPULSE_AUTH_LOCKOUT` | `15m` | How long a locked account/IP waits |
+| `retention.raw` | `SERVERPULSE_RETENTION_RAW` | `48h` | Must be < `retention.minute` |
+| `retention.minute` | `SERVERPULSE_RETENTION_MINUTE` | `720h` (30d) | Must be < `retention.hour` |
+| `retention.hour` | `SERVERPULSE_RETENTION_HOUR` | `8760h` (1y) | Long-term history |
+| `status.enabled` | `SERVERPULSE_STATUS_ENABLED` | `false` | Public read-only `/status` page |
+| `status.title` | `SERVERPULSE_STATUS_TITLE` | `Service status` | Page heading (max 120 characters) |
 
 Durations accept Go syntax (`30s`, `15m`, `48h`, `720h`) or a bare integer,
 which is interpreted as seconds. Negative durations are rejected.
@@ -65,7 +65,7 @@ runs with `/` as the working directory, so use absolute paths there.
 
 ```yaml
 mode: all-in-one
-data_dir: /var/lib/tocsin
+data_dir: /var/lib/serverpulse
 listen: 127.0.0.1:8080
 log_level: info
 log_format: json
@@ -98,7 +98,7 @@ Hub:
 
 ```yaml
 mode: hub
-data_dir: /var/lib/tocsin
+data_dir: /var/lib/serverpulse
 listen: 0.0.0.0:8080
 public_url: https://monitor.example.com
 tls:
@@ -111,10 +111,10 @@ Agent on each monitored server:
 
 ```yaml
 mode: agent
-data_dir: /var/lib/tocsin-agent
+data_dir: /var/lib/serverpulse-agent
 agent:
   hub_url: https://monitor.example.com
-  token: "tok_..."        # from: tocsin node add NAME
+  token: "tok_..."        # from: serverpulse node add NAME
   interval: 10s
 ```
 
@@ -127,26 +127,26 @@ Agent tokens live in the hub database, not in the config file. Register a node
 on the hub host:
 
 ```bash
-# Use the service account so SQLite files stay owned by tocsin.
-sudo -u tocsin tocsin node add web-1
-sudo -u tocsin tocsin node add db-1 --label role=postgres
-sudo -u tocsin tocsin node list
+# Use the service account so SQLite files stay owned by serverpulse.
+sudo -u serverpulse serverpulse node add web-1
+sudo -u serverpulse serverpulse node add db-1 --label role=postgres
+sudo -u serverpulse serverpulse node list
 ```
 
 `node add` prints the token exactly once. Put it in the agent's config as
-`agent.token` (or `TOCSIN_AGENT_TOKEN`). To replace a leaked token:
+`agent.token` (or `SERVERPULSE_AGENT_TOKEN`). To replace a leaked token:
 
 ```bash
-sudo -u tocsin tocsin node token web-1   # prints a new token, invalidates the old one
+sudo -u serverpulse serverpulse node token web-1   # prints a new token, invalidates the old one
 ```
 
 Remove a node and all of its history:
 
 ```bash
-sudo -u tocsin tocsin node remove web-1
+sudo -u serverpulse serverpulse node remove web-1
 ```
 
-The commands read `/etc/tocsin/config.yaml` for `data_dir`; pass `--config` or
+The commands read `/etc/serverpulse/config.yaml` for `data_dir`; pass `--config` or
 `--data-dir` to use another database. Stop the service first if your filesystem
 does not allow concurrent SQLite writers.
 
@@ -169,7 +169,7 @@ batch is safe because `(node_id, ts)` is the primary key.
 
 ### Behind Caddy or nginx
 
-Keep Tocsin on loopback and let the proxy terminate TLS:
+Keep ServerPulse on loopback and let the proxy terminate TLS:
 
 ```yaml
 mode: all-in-one
@@ -194,20 +194,20 @@ Docker-network proxy works without letting public clients spoof their address.
 
 ### Docker
 
-The image ships `/etc/tocsin/config.yaml` with `listen: 0.0.0.0:8080` and JSON
+The image ships `/etc/serverpulse/config.yaml` with `listen: 0.0.0.0:8080` and JSON
 logs. Override anything with environment variables:
 
 ```yaml
 services:
-  tocsin:
-    image: ghcr.io/n4od/tocsin-server-monitoring:latest
+  serverpulse:
+    image: ghcr.io/n4od/serverpulse:latest
     environment:
-      TOCSIN_LOG_LEVEL: debug
-      TOCSIN_LISTEN: 0.0.0.0:8080
+      SERVERPULSE_LOG_LEVEL: debug
+      SERVERPULSE_LISTEN: 0.0.0.0:8080
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
-      - tocsin-data:/var/lib/tocsin
+      - serverpulse-data:/var/lib/serverpulse
 ```
 
 ## Validation rules
@@ -291,11 +291,11 @@ alerts:
   incident is still visible and resolvable in the dashboard.
 - The dead-man's switch is a plain `GET` to `alerts.deadman_url` on every
   `deadman_every` tick. Any 2xx is success; the hub identifies itself with
-  `X-Tocsin-Hub` when `public_url` is set.
+  `X-ServerPulse-Hub` when `public_url` is set.
 
 ## Inspecting the effective configuration
 
-`tocsin version` prints build metadata. Runtime metadata is available from the
+`serverpulse version` prints build metadata. Runtime metadata is available from the
 API:
 
 ```bash

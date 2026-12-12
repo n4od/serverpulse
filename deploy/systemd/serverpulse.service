@@ -1,21 +1,21 @@
 [Unit]
-Description=Tocsin server monitoring
-Documentation=https://github.com/n4od/tocsin-server-monitoring
+Description=ServerPulse server monitoring
+Documentation=https://github.com/n4od/serverpulse
 Wants=network-online.target
 After=network-online.target
 
 [Service]
 Type=simple
-User=tocsin
-Group=tocsin
-ExecStart=/usr/local/bin/tocsin run --config /etc/tocsin/config.yaml
+User=serverpulse
+Group=serverpulse
+ExecStart=/usr/local/bin/serverpulse run --config /etc/serverpulse/config.yaml
 Restart=on-failure
 RestartSec=5s
 
 # Filesystem layout.
-StateDirectory=tocsin
+StateDirectory=serverpulse
 StateDirectoryMode=0750
-ConfigurationDirectory=tocsin
+ConfigurationDirectory=serverpulse
 ConfigurationDirectoryMode=0755
 
 # Hardening. The collector only needs to read /proc, /sys and the

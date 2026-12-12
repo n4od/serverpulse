@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
+	"github.com/n4od/serverpulse/internal/ingest"
 )
 
 // IngestStats reports what happened to a batch.

@@ -1,22 +1,22 @@
-# Tocsin
+# ServerPulse
 
 **Know when your servers are in trouble — and why.**
 
-Tocsin is a free, open-source way to keep an eye on your servers. It watches
+ServerPulse is a free, open-source way to keep an eye on your servers. It watches
 CPU, memory, disk and network, keeps a history of what happened, and messages
 you (Telegram, Discord or a webhook) when something looks wrong.
 
 Everything is in **one small program**. There is no database server to install
 and nothing else to run. You can be up and running in a couple of minutes.
 
-![Tocsin fleet dashboard](docs/banner.png)
+![ServerPulse fleet dashboard](docs/banner.png)
 
-[![CI](https://github.com/n4od/tocsin-server-monitoring/actions/workflows/ci.yml/badge.svg)](https://github.com/n4od/tocsin-server-monitoring/actions/workflows/ci.yml)
-[![Release](https://github.com/n4od/tocsin-server-monitoring/actions/workflows/release.yml/badge.svg)](https://github.com/n4od/tocsin-server-monitoring/actions/workflows/release.yml)
+[![CI](https://github.com/n4od/serverpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/n4od/serverpulse/actions/workflows/ci.yml)
+[![Release](https://github.com/n4od/serverpulse/actions/workflows/release.yml/badge.svg)](https://github.com/n4od/serverpulse/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Go 1.27+](https://img.shields.io/badge/go-1.27%2B-00ADD8.svg)](go.mod)
 
-> **Current version: v0.6.0.** Tocsin works well for a handful to a few dozen
+> **Current version: v0.7.0.** ServerPulse works well for a handful to a few dozen
 > servers. It is not yet mature enough to be your *only* monitoring system.
 
 ---
@@ -56,7 +56,7 @@ and nothing else to run. You can be up and running in a couple of minutes.
   Debian, Rocky, Alma, Fedora and similar systemd-based distributions).
 - Nothing else. Docker is optional.
 
-You do **not** need to know how to code to use Tocsin.
+You do **not** need to know how to code to use ServerPulse.
 
 ## Pick how to install
 
@@ -71,7 +71,7 @@ You do **not** need to know how to code to use Tocsin.
 Run this on the computer that will show the dashboard:
 
 ```bash
-docker run -d --name tocsin -p 127.0.0.1:8080:8080 -v tocsin-data:/var/lib/tocsin ghcr.io/n4od/tocsin-server-monitoring:latest
+docker run -d --name serverpulse -p 127.0.0.1:8080:8080 -v serverpulse-data:/var/lib/serverpulse ghcr.io/n4od/serverpulse:latest
 ```
 
 Done. Now jump to [Open the dashboard](#open-the-dashboard).
@@ -81,10 +81,10 @@ Done. Now jump to [Open the dashboard](#open-the-dashboard).
 Run this on your server:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/n4od/tocsin-server-monitoring/main/deploy/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/n4od/serverpulse/main/deploy/install.sh | sudo bash
 ```
 
-The installer downloads the latest release, checks it, creates a `tocsin` user,
+The installer downloads the latest release, checks it, creates a `serverpulse` user,
 writes the config, and starts the service.
 
 ![One-command install](docs/install.png)
@@ -96,7 +96,7 @@ writes the config, and starts the service.
 Check it is running:
 
 ```bash
-sudo systemctl status tocsin
+sudo systemctl status serverpulse
 ```
 
 Now jump to [Open the dashboard](#open-the-dashboard).
@@ -106,8 +106,8 @@ Now jump to [Open the dashboard](#open-the-dashboard).
 You need **Go 1.27 or newer**.
 
 ```bash
-git clone https://github.com/n4od/tocsin-server-monitoring.git
-cd tocsin-server-monitoring
+git clone https://github.com/n4od/serverpulse.git
+cd serverpulse
 make run
 ```
 
@@ -122,15 +122,15 @@ Open this in your browser:
 http://127.0.0.1:8080
 ```
 
-The first time, you need a **one-time setup token**. It is printed when Tocsin
+The first time, you need a **one-time setup token**. It is printed when ServerPulse
 starts. Get it like this, depending on how you installed:
 
 ```bash
 # Docker
-docker logs tocsin 2>&1 | grep "setup token"
+docker logs serverpulse 2>&1 | grep "setup token"
 
 # One-line installer (systemd)
-sudo journalctl -u tocsin | grep "setup token"
+sudo journalctl -u serverpulse | grep "setup token"
 
 # From source
 # it is printed in the terminal where you ran "make run"
@@ -152,16 +152,16 @@ install a small "agent" that reports back to the dashboard.
 
 **On the server you want to watch:**
 
-1. Install Tocsin the same way as above.
+1. Install ServerPulse the same way as above.
 2. Open the config file and replace it with what you copied:
 
    ```bash
-   sudo nano /etc/tocsin/config.yaml
+   sudo nano /etc/serverpulse/config.yaml
    ```
 
    ```yaml
    mode: agent
-   data_dir: /var/lib/tocsin
+   data_dir: /var/lib/serverpulse
 
    agent:
      hub_url: https://monitor.example.com   # the address of your dashboard
@@ -172,18 +172,18 @@ install a small "agent" that reports back to the dashboard.
 3. Restart the agent:
 
    ```bash
-   sudo systemctl restart tocsin
+   sudo systemctl restart serverpulse
    ```
 
 The server appears in the dashboard within a few seconds.
 
 > Prefer the command line? On the dashboard server run
-> `sudo -u tocsin tocsin node add web-1` — it prints the token to paste into the
+> `sudo -u serverpulse serverpulse node add web-1` — it prints the token to paste into the
 > agent config.
 
 ## How it works
 
-Tocsin is two small pieces that ship in the same binary:
+ServerPulse is two small pieces that ship in the same binary:
 
 - **Agent** — runs on every server you want to watch. It collects CPU, memory,
   disk and network, and sends them to the hub.
@@ -193,7 +193,7 @@ Tocsin is two small pieces that ship in the same binary:
 On a single server, `all-in-one` runs both together. With more servers, run the
 hub on one machine and the agent everywhere else.
 
-![How Tocsin works: agents report to the hub, which stores history and sends alerts](docs/architecture.png)
+![How ServerPulse works: agents report to the hub, which stores history and sends alerts](docs/architecture.png)
 
 ## What's inside the dashboard
 
@@ -206,15 +206,15 @@ hub on one machine and the agent everywhere else.
 
 ## Configuration
 
-Tocsin reads its settings from `/etc/tocsin/config.yaml` (or `./tocsin.yaml`,
+ServerPulse reads its settings from `/etc/serverpulse/config.yaml` (or `./serverpulse.yaml`,
 or the path you pass with `--config`).
 
-Every setting can also be set with a `TOCSIN_*` environment variable, and
+Every setting can also be set with a `SERVERPULSE_*` environment variable, and
 command-line flags win over both. A tiny example:
 
 ```yaml
 mode: all-in-one        # hub | agent | all-in-one
-data_dir: /var/lib/tocsin
+data_dir: /var/lib/serverpulse
 listen: 127.0.0.1:8080
 log_level: info
 log_format: text
@@ -237,23 +237,23 @@ The full list of settings is in
 The installer needs systemd to start the service, but this machine doesn't use
 it (this happens in Docker containers, WSL, and some LXC hosts). The program is
 still installed — just start it by hand. This runs it in the background and
-writes logs to `/var/lib/tocsin/tocsin.log`:
+writes logs to `/var/lib/serverpulse/serverpulse.log`:
 
 ```bash
-sudo -u tocsin nohup /usr/local/bin/tocsin run --config /etc/tocsin/config.yaml >/var/lib/tocsin/tocsin.log 2>&1 &
+sudo -u serverpulse nohup /usr/local/bin/serverpulse run --config /etc/serverpulse/config.yaml >/var/lib/serverpulse/serverpulse.log 2>&1 &
 
-sudo tail -f /var/lib/tocsin/tocsin.log   # watch it start; the setup token is here
+sudo tail -f /var/lib/serverpulse/serverpulse.log   # watch it start; the setup token is here
 ```
 
 **I can't open the dashboard from another computer**
 
-By default Tocsin only listens on the local machine (`127.0.0.1`). To reach it
+By default ServerPulse only listens on the local machine (`127.0.0.1`). To reach it
 from elsewhere you must either use a reverse proxy (recommended) or make it
 listen on all addresses. Only do this if the network is private, because plain
 HTTP is not encrypted:
 
 ```bash
-sudo sed -i 's/^listen: .*/listen: 0.0.0.0:8080/' /etc/tocsin/config.yaml
+sudo sed -i 's/^listen: .*/listen: 0.0.0.0:8080/' /etc/serverpulse/config.yaml
 # then restart the service (or the manual command above)
 ```
 
@@ -263,19 +263,19 @@ For anything reachable from the internet, please set up HTTPS — see the
 **Where are the logs?**
 
 ```bash
-sudo journalctl -u tocsin -f         # if you used the installer
-docker logs -f tocsin                # if you used Docker
-tail -f /var/lib/tocsin/tocsin.log   # if you started it by hand
+sudo journalctl -u serverpulse -f         # if you used the installer
+docker logs -f serverpulse                # if you used Docker
+tail -f /var/lib/serverpulse/serverpulse.log   # if you started it by hand
 ```
 
 **I lost the setup token**
 
-It is printed again every time Tocsin starts, until you create the first
+It is printed again every time ServerPulse starts, until you create the first
 account. Restart the service and read the logs.
 
 ## Security note
 
-Tocsin protects the dashboard with a password (and optional 2FA), but the
+ServerPulse protects the dashboard with a password (and optional 2FA), but the
 default setup talks plain HTTP on `127.0.0.1`. **Do not expose it directly to
 the internet without HTTPS.** Terminate TLS with the built-in ACME support or a
 reverse proxy like Caddy or nginx.
@@ -298,7 +298,7 @@ Found a vulnerability? Please read [SECURITY.md](SECURITY.md).
 make test        # unit tests
 make test-race   # unit tests with the race detector
 make fmt         # format the Go code
-make build       # build bin/tocsin
+make build       # build bin/serverpulse
 make run         # run the hub + collector on :8080
 make web         # rebuild the dashboard (needs Node.js)
 ```

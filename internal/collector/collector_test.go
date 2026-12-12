@@ -5,7 +5,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/collector"
+	"github.com/n4od/serverpulse/internal/collector"
 )
 
 func TestCollect(t *testing.T) {

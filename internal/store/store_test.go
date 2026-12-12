@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 func TestMigrateIsIdempotent(t *testing.T) {
-	st, err := store.Open(filepath.Join(t.TempDir(), "tocsin.db"))
+	st, err := store.Open(filepath.Join(t.TempDir(), "serverpulse.db"))
 	if err != nil {
 		t.Fatalf("Open: %v", err)
 	}
@@ -44,7 +44,7 @@ func TestMigrateIsIdempotent(t *testing.T) {
 }
 
 func TestNodeInsertAndConstraints(t *testing.T) {
-	st, err := store.Open(filepath.Join(t.TempDir(), "tocsin.db"))
+	st, err := store.Open(filepath.Join(t.TempDir(), "serverpulse.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -83,7 +83,7 @@ func TestNodeInsertAndConstraints(t *testing.T) {
 }
 
 func TestPing(t *testing.T) {
-	st, err := store.Open(filepath.Join(t.TempDir(), "tocsin.db"))
+	st, err := store.Open(filepath.Join(t.TempDir(), "serverpulse.db"))
 	if err != nil {
 		t.Fatal(err)
 	}

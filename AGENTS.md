@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Tocsin is a Go 1.27 single-binary Linux monitoring hub/agent. Product and
+ServerPulse is a Go 1.27 single-binary Linux monitoring hub/agent. Product and
 milestone context lives in `README.md`, `ROADMAP.md`, `docs/architecture.md`
 and `docs/configuration.md`; this file records the working rules that are easy
 to get wrong.
@@ -10,7 +10,7 @@ to get wrong.
 - If `go` is missing from `PATH` in this container: `export PATH=/usr/local/go/bin:$PATH`.
 - Full local gate before handing work back:
   `make fmt-check && make vet && make lint && make test-race`.
-- `make build` → `bin/tocsin` (version/commit/date injected with ldflags).
+- `make build` → `bin/serverpulse` (version/commit/date injected with ldflags).
 - `make run` → all-in-one on `127.0.0.1:8080`, database in `./tmp/data`.
 - Focused test: `go test -run TestName ./internal/store` (or `go test ./internal/server -run TestIngest`).
 - `make lint` requires `golangci-lint` installed; CI uses the latest v2 build.
@@ -18,7 +18,7 @@ to get wrong.
 
 ## Architecture boundaries
 
-- Entrypoint/wiring: `cmd/tocsin/main.go`. Modes: `hub`, `agent`, `all-in-one`,
+- Entrypoint/wiring: `cmd/serverpulse/main.go`. Modes: `hub`, `agent`, `all-in-one`,
   plus `run` (uses config `mode`), `node`, `health`, `version`.
 - `hub` runs HTTP + SQLite + maintenance. `agent` runs collector → on-disk
   spool → HTTP upload. `all-in-one` auto-registers the local host and writes
@@ -44,9 +44,9 @@ to get wrong.
 
 ## Invariants and gotchas
 
-- Config precedence: defaults → YAML → `TOCSIN_*` → flags. Unknown YAML keys
+- Config precedence: defaults → YAML → `SERVERPULSE_*` → flags. Unknown YAML keys
   are rejected. An integer duration is seconds. `config.Load("")` checks
-  `/etc/tocsin/config.yaml` then `tocsin.yaml`.
+  `/etc/serverpulse/config.yaml` then `serverpulse.yaml`.
 - Agent mode validation requires `agent.hub_url` and `agent.token`.
 - The dashboard and read APIs require a session (M3); ingest keeps bearer
   tokens. Keep the default listener on loopback unless TLS is terminated in
@@ -56,25 +56,25 @@ to get wrong.
   audit). Session tokens and agent tokens are stored as SHA-256 hashes only.
   CSRF is a synchronizer token per session (`X-CSRF-Token`), required on
   unsafe methods; login and setup also enforce a same-origin `Origin` check.
-- `tocsin node add|list|token|remove` opens SQLite directly. On a real install
-  run these as `sudo -u tocsin …` so root-owned WAL/SHM files do not break the
+- `serverpulse node add|list|token|remove` opens SQLite directly. On a real install
+  run these as `sudo -u serverpulse …` so root-owned WAL/SHM files do not break the
   service. Tokens are printed once; `node token` rotates them.
 - Route registration uses Go 1.22 `ServeMux` patterns. Keep the `/api/`
   catch-all method-scoped (`GET /api/`); an all-method `/api/` conflicts with
   `GET /` and panics at startup.
-- The canonical module path is `github.com/n4od/tocsin-server-monitoring` and
-  the repo/image slug is `n4od/tocsin-server-monitoring`; the product/binary
-  name stays `tocsin`. Renaming again touches `go.mod`, Makefile,
+- The canonical module path is `github.com/n4od/serverpulse` and
+  the repo/image slug is `n4od/serverpulse`; the product/binary
+  name stays `serverpulse`. Renaming again touches `go.mod`, Makefile,
   `.goreleaser.yaml`, `deploy/Dockerfile`, `deploy/install.sh`, workflows and
   docs — follow `CONTRIBUTING.md` rather than editing one file.
-- Release archives must stay `tocsin_<ver>_linux_<arch>.tar.gz` with
-  `tocsin_<ver>_checksums.txt`; `deploy/install.sh` depends on those exact
+- Release archives must stay `serverpulse_<ver>_linux_<arch>.tar.gz` with
+  `serverpulse_<ver>_checksums.txt`; `deploy/install.sh` depends on those exact
   names. Tags matching `v*` trigger goreleaser + GHCR publishing.
 - Docker image is distroless/non-root, config baked at
-  `/etc/tocsin/config.yaml`, healthcheck uses `tocsin health`.
-- Tests use `t.TempDir()` and `httptest`; never touch `/var/lib/tocsin` or bind
-  fixed ports. Config tests must keep clearing inherited `TOCSIN_*` vars.
+  `/etc/serverpulse/config.yaml`, healthcheck uses `serverpulse health`.
+- Tests use `t.TempDir()` and `httptest`; never touch `/var/lib/serverpulse` or bind
+  fixed ports. Config tests must keep clearing inherited `SERVERPULSE_*` vars.
 - The collector test is Linux-only and skips elsewhere, but `CGO_ENABLED=0
-  GOOS=darwin GOARCH=arm64 go build ./cmd/tocsin` must still compile.
+  GOOS=darwin GOARCH=arm64 go build ./cmd/serverpulse` must still compile.
 - Do not stop test servers with `pkill -f`: it can match and kill the invoking
   shell. Record the PID and `kill` it.

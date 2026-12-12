@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 func openMigrated(t *testing.T) (*store.Store, string) {
 	t.Helper()
-	path := filepath.Join(t.TempDir(), "tocsin.db")
+	path := filepath.Join(t.TempDir(), "serverpulse.db")
 	st, err := store.Open(path)
 	if err != nil {
 		t.Fatalf("Open: %v", err)
@@ -133,7 +133,7 @@ func TestRestoreFileRejectsInvalidBackup(t *testing.T) {
 	if err := os.WriteFile(src, []byte("not sqlite"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	dst := filepath.Join(dir, "tocsin.db")
+	dst := filepath.Join(dir, "serverpulse.db")
 	if err := store.RestoreFile(context.Background(), src, dst); err == nil {
 		t.Fatal("expected invalid backup to be rejected")
 	}
@@ -142,10 +142,10 @@ func TestRestoreFileRejectsInvalidBackup(t *testing.T) {
 	}
 }
 
-func TestInspectRejectsNonTocsinDatabase(t *testing.T) {
+func TestInspectRejectsNonServerPulseDatabase(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "other.db")
-	// A valid SQLite database without the Tocsin schema.
+	// A valid SQLite database without the ServerPulse schema.
 	db, err := store.Open(path)
 	if err != nil {
 		t.Fatal(err)

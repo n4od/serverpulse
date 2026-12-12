@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/auth"
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/auth"
+	"github.com/n4od/serverpulse/internal/ingest"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 func gzipJSON(t *testing.T, v any) []byte {

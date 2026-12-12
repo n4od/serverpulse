@@ -10,7 +10,7 @@ import (
 
 func TestPreMigrationBackupAndPrune(t *testing.T) {
 	dir := t.TempDir()
-	dbPath := filepath.Join(dir, "tocsin.db")
+	dbPath := filepath.Join(dir, "serverpulse.db")
 	st, err := Open(dbPath)
 	if err != nil {
 		t.Fatal(err)

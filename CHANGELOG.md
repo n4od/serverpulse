@@ -10,7 +10,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Project foundation (milestone M0): single Go binary with `hub`, `agent`,
   `all-in-one`, `run`, `health` and `version` commands.
-- Configuration loader with YAML, `TOCSIN_*` environment variables, CLI
+- Configuration loader with YAML, `SERVERPULSE_*` environment variables, CLI
   overrides, strict unknown-field rejection and validation.
 - Embedded SQLite (WAL, foreign keys) with a versioned migration runner and
   the initial identity, audit and metrics schema.
@@ -22,7 +22,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   logs, graceful shutdown and configurable TLS (files or ACME).
 - Hardened systemd unit and idempotent installer with SHA-256 checksum
   verification.
-- Multi-stage distroless Dockerfile, Compose file and `tocsin health` probe.
+- Multi-stage distroless Dockerfile, Compose file and `serverpulse health` probe.
 - GitHub Actions CI (format, vet, race tests, lint, cross-build matrix),
   goreleaser configuration and release workflow.
 - Documentation: README, ROADMAP, CONTRIBUTING, SECURITY, architecture and
@@ -35,7 +35,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `GET /api/v1/nodes/{id}/series` with `raw`, `1m` and `1h` resolutions.
 - Background maintenance: minute/hour rollups (idempotent and backfilled after
   downtime), retention of raw/minute/hour data, and offline status transitions.
-- Node management CLI: `tocsin node add`, `list`, `token` and `remove`.
+- Node management CLI: `serverpulse node add`, `list`, `token` and `remove`.
 - All-in-one mode registers the local host automatically and writes samples
   directly to the shared store.
 - Integration tests covering token auth, two-node isolation, idempotent replay,
@@ -116,14 +116,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Production hardening (milestone M5)
 
-- `tocsin backup` writes an online-consistent SQLite snapshot with
-  `VACUUM INTO` to `<data-dir>/backups/tocsin-<timestamp>.db` (or `--out`),
+- `serverpulse backup` writes an online-consistent SQLite snapshot with
+  `VACUUM INTO` to `<data-dir>/backups/serverpulse-<timestamp>.db` (or `--out`),
   staging through a temporary file and renaming it into place.
-- `tocsin restore FILE` validates the snapshot read-only, refuses to run while
+- `serverpulse restore FILE` validates the snapshot read-only, refuses to run while
   the database is in use, snapshots the database it replaces unless
   `--no-backup` is given, atomically swaps the file and runs any newer
   migrations.
-- `tocsin check` runs `PRAGMA integrity_check` read-only and reports the
+- `serverpulse check` runs `PRAGMA integrity_check` read-only and reports the
   schema version, node count and sample count.
 - Migration safety: a database recording migrations unknown to the binary is
   refused instead of downgraded, and pending migrations take a pre-migration
@@ -143,7 +143,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   over HTTP and reports p50/p95/p99 latency, RSS and database size. Measured
   limits are documented in `docs/performance.md`.
 - SQLite tuning: `wal_autocheckpoint=1000`, `journal_size_limit=16 MiB` and an
-  hourly `wal_checkpoint(TRUNCATE)` maintenance job. `tocsin check` now
+  hourly `wal_checkpoint(TRUNCATE)` maintenance job. `serverpulse check` now
   detects truncated or corrupt databases via the integrity check.
 - Release artifacts now include SPDX SBOMs per archive, keyless cosign
   signatures over the checksum file, and SBOM/provenance attestations for
@@ -151,10 +151,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `docs/upgrades.md`: upgrade order, compatibility policy, rollback,
   artifact verification, ACME staging/proxy verification and troubleshooting.
 
+## [0.7.0] - 2026-12-12
+
+### Changed
+
+- Renamed the project from Tocsin to ServerPulse. The Go module is now
+  `github.com/n4od/serverpulse`, the binary and systemd service are
+  `serverpulse`, configuration lives in `/etc/serverpulse`, data in
+  `/var/lib/serverpulse`, and environment variables use the `SERVERPULSE_*`
+  prefix.
+- Release archives are now `serverpulse_<version>_linux_<arch>.tar.gz` with
+  `serverpulse_<version>_checksums.txt`; the container image is
+  `ghcr.io/n4od/serverpulse`.
+
 ## [0.1.0] - TBD
 
 First tagged release. Will be cut once milestone M0 is verified on Debian,
 Ubuntu and a Red Hat-family distribution.
 
-[Unreleased]: https://github.com/n4od/tocsin-server-monitoring/commits/main
-[0.1.0]: https://github.com/n4od/tocsin-server-monitoring/releases/tag/v0.1.0
+[Unreleased]: https://github.com/n4od/serverpulse/commits/main
+[0.7.0]: https://github.com/n4od/serverpulse/releases/tag/v0.7.0
+[0.1.0]: https://github.com/n4od/serverpulse/releases/tag/v0.1.0

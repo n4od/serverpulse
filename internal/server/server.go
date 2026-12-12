@@ -1,4 +1,4 @@
-// Package server implements the Tocsin HTTP hub.
+// Package server implements the ServerPulse HTTP hub.
 package server
 
 import (
@@ -20,13 +20,13 @@ import (
 	"golang.org/x/crypto/acme"
 	"golang.org/x/crypto/acme/autocert"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/agent"
-	"github.com/n4od/tocsin-server-monitoring/internal/alerts"
-	"github.com/n4od/tocsin-server-monitoring/internal/auth"
-	"github.com/n4od/tocsin-server-monitoring/internal/config"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
-	"github.com/n4od/tocsin-server-monitoring/internal/version"
-	"github.com/n4od/tocsin-server-monitoring/internal/web"
+	"github.com/n4od/serverpulse/internal/agent"
+	"github.com/n4od/serverpulse/internal/alerts"
+	"github.com/n4od/serverpulse/internal/auth"
+	"github.com/n4od/serverpulse/internal/config"
+	"github.com/n4od/serverpulse/internal/store"
+	"github.com/n4od/serverpulse/internal/version"
+	"github.com/n4od/serverpulse/internal/web"
 )
 
 // Server is the hub HTTP application.
@@ -292,7 +292,7 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {
 	info := version.Get()
 	writeJSON(w, http.StatusOK, map[string]any{
-		"name":       "tocsin",
+		"name":       "serverpulse",
 		"version":    info.Version,
 		"commit":     info.Commit,
 		"build_date": info.BuildDate,

@@ -34,9 +34,9 @@ func TestDefaultIsValid(t *testing.T) {
 }
 
 func TestStatusEnvOverrides(t *testing.T) {
-	clearTocsinEnv(t)
-	t.Setenv("TOCSIN_STATUS_ENABLED", "true")
-	t.Setenv("TOCSIN_STATUS_TITLE", "Acme status")
+	clearServerPulseEnv(t)
+	t.Setenv("SERVERPULSE_STATUS_ENABLED", "true")
+	t.Setenv("SERVERPULSE_STATUS_TITLE", "Acme status")
 
 	cfg, err := Load("")
 	if err != nil {
@@ -51,12 +51,12 @@ func TestStatusEnvOverrides(t *testing.T) {
 }
 
 func TestAuthEnvOverrides(t *testing.T) {
-	clearTocsinEnv(t)
-	t.Setenv("TOCSIN_AUTH_SESSION_TTL", "12h")
-	t.Setenv("TOCSIN_AUTH_BOOTSTRAP_TTL", "2h")
-	t.Setenv("TOCSIN_AUTH_LOGIN_MAX_ATTEMPTS", "7")
-	t.Setenv("TOCSIN_AUTH_LOGIN_WINDOW", "5m")
-	t.Setenv("TOCSIN_AUTH_LOCKOUT", "30m")
+	clearServerPulseEnv(t)
+	t.Setenv("SERVERPULSE_AUTH_SESSION_TTL", "12h")
+	t.Setenv("SERVERPULSE_AUTH_BOOTSTRAP_TTL", "2h")
+	t.Setenv("SERVERPULSE_AUTH_LOGIN_MAX_ATTEMPTS", "7")
+	t.Setenv("SERVERPULSE_AUTH_LOGIN_WINDOW", "5m")
+	t.Setenv("SERVERPULSE_AUTH_LOCKOUT", "30m")
 
 	cfg, err := Load("")
 	if err != nil {
@@ -72,12 +72,12 @@ func TestAuthEnvOverrides(t *testing.T) {
 }
 
 func TestLoadFile(t *testing.T) {
-	clearTocsinEnv(t)
+	clearServerPulseEnv(t)
 	dir := t.TempDir()
 	path := filepath.Join(dir, "config.yaml")
 	body := `
 mode: hub
-data_dir: /tmp/tocsin-test
+data_dir: /tmp/serverpulse-test
 listen: 0.0.0.0:9090
 log_level: debug
 log_format: json
@@ -121,7 +121,7 @@ retention:
 }
 
 func TestDurationFromIntegerSeconds(t *testing.T) {
-	clearTocsinEnv(t)
+	clearServerPulseEnv(t)
 	path := filepath.Join(t.TempDir(), "config.yaml")
 	if err := os.WriteFile(path, []byte("agent:\n  interval: 5\n"), 0o600); err != nil {
 		t.Fatal(err)
@@ -136,7 +136,7 @@ func TestDurationFromIntegerSeconds(t *testing.T) {
 }
 
 func TestUnknownFieldRejected(t *testing.T) {
-	clearTocsinEnv(t)
+	clearServerPulseEnv(t)
 	path := filepath.Join(t.TempDir(), "config.yaml")
 	if err := os.WriteFile(path, []byte("listen: 127.0.0.1:1\nbogus: true\n"), 0o600); err != nil {
 		t.Fatal(err)
@@ -147,10 +147,10 @@ func TestUnknownFieldRejected(t *testing.T) {
 }
 
 func TestEnvOverrides(t *testing.T) {
-	clearTocsinEnv(t)
-	t.Setenv("TOCSIN_LISTEN", "127.0.0.1:9999")
-	t.Setenv("TOCSIN_LOG_LEVEL", "debug")
-	t.Setenv("TOCSIN_AGENT_INTERVAL", "3s")
+	clearServerPulseEnv(t)
+	t.Setenv("SERVERPULSE_LISTEN", "127.0.0.1:9999")
+	t.Setenv("SERVERPULSE_LOG_LEVEL", "debug")
+	t.Setenv("SERVERPULSE_AGENT_INTERVAL", "3s")
 
 	cfg, err := Load("")
 	if err != nil {
@@ -168,8 +168,8 @@ func TestEnvOverrides(t *testing.T) {
 }
 
 func TestEnvInvalidBool(t *testing.T) {
-	clearTocsinEnv(t)
-	t.Setenv("TOCSIN_TLS_ENABLED", "yes-please")
+	clearServerPulseEnv(t)
+	t.Setenv("SERVERPULSE_TLS_ENABLED", "yes-please")
 	if _, err := Load(""); err == nil {
 		t.Fatal("expected invalid boolean error")
 	}
@@ -326,13 +326,13 @@ func TestAlertsValidation(t *testing.T) {
 	}
 }
 
-// clearTocsinEnv removes inherited TOCSIN_* variables for the duration of a
+// clearServerPulseEnv removes inherited SERVERPULSE_* variables for the duration of a
 // test so the host environment cannot influence results.
-func clearTocsinEnv(t *testing.T) {
+func clearServerPulseEnv(t *testing.T) {
 	t.Helper()
 	for _, kv := range os.Environ() {
 		key, _, _ := strings.Cut(kv, "=")
-		if !strings.HasPrefix(key, "TOCSIN_") {
+		if !strings.HasPrefix(key, "SERVERPULSE_") {
 			continue
 		}
 		t.Setenv(key, "")

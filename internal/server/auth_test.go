@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/auth"
-	"github.com/n4od/tocsin-server-monitoring/internal/config"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/auth"
+	"github.com/n4od/serverpulse/internal/config"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 func TestSetupIsOneShotAndCreatesSession(t *testing.T) {
@@ -31,7 +31,7 @@ func TestSetupIsOneShotAndCreatesSession(t *testing.T) {
 		t.Fatalf("setup status = %d, body = %s", status, body)
 	}
 	setCookie := strings.Join(headers.Values("Set-Cookie"), "\n")
-	if !strings.Contains(setCookie, "tocsin_session=") ||
+	if !strings.Contains(setCookie, "serverpulse_session=") ||
 		!strings.Contains(setCookie, "HttpOnly") ||
 		!strings.Contains(setCookie, "SameSite=Lax") {
 		t.Fatalf("session cookie = %q", setCookie)

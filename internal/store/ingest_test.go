@@ -7,13 +7,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/ingest"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 func newStore(t *testing.T) *store.Store {
 	t.Helper()
-	st, err := store.Open(filepath.Join(t.TempDir(), "tocsin.db"))
+	st, err := store.Open(filepath.Join(t.TempDir(), "serverpulse.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -303,7 +303,7 @@ func TestRetentionDeletesOldRows(t *testing.T) {
 }
 
 func TestDataSurvivesReopen(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "tocsin.db")
+	path := filepath.Join(t.TempDir(), "serverpulse.db")
 	ctx := context.Background()
 	now := time.Now().Unix()
 

@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/auth"
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/auth"
+	"github.com/n4od/serverpulse/internal/ingest"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 // maxIngestBytes caps both the compressed request body and the decompressed

@@ -7,7 +7,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 // Options configures the maintenance loop.

@@ -88,7 +88,7 @@ body {
   font-weight: 600;
 }
 
-@keyframes tocsin-pulse {
+@keyframes serverpulse-pulse {
   0%,
   100% {
     opacity: 0.3;
@@ -101,5 +101,5 @@ body {
 }
 
 .live-dot {
-  animation: tocsin-pulse 1.8s ease-in-out infinite;
+  animation: serverpulse-pulse 1.8s ease-in-out infinite;
 }

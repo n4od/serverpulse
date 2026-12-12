@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 func fastParams() PasswordParams {
@@ -83,7 +83,7 @@ func TestTOTPVectorAndReplayWindow(t *testing.T) {
 	if _, ok := VerifyTOTP(secret, code, at.Add(-TOTPStep), 1); !ok {
 		t.Fatal("code rejected inside the one-step skew window")
 	}
-	if url := OTPAuthURL("Tocsin", "admin", secret); url == "" ||
+	if url := OTPAuthURL("ServerPulse", "admin", secret); url == "" ||
 		url[:15] != "otpauth://totp/" {
 		t.Fatalf("otpauth url = %q", url)
 	}
@@ -117,7 +117,7 @@ func TestLimiterLocksAndExpires(t *testing.T) {
 }
 
 func TestBootstrapTokenIsOneShot(t *testing.T) {
-	st, err := store.Open(filepath.Join(t.TempDir(), "tocsin.db"))
+	st, err := store.Open(filepath.Join(t.TempDir(), "serverpulse.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -159,7 +159,7 @@ func TestBootstrapTokenIsOneShot(t *testing.T) {
 }
 
 func TestBootstrapExpires(t *testing.T) {
-	st, err := store.Open(filepath.Join(t.TempDir(), "tocsin.db"))
+	st, err := store.Open(filepath.Join(t.TempDir(), "serverpulse.db"))
 	if err != nil {
 		t.Fatal(err)
 	}

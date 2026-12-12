@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/config"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/config"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 func TestPublicStatusDisabledByDefault(t *testing.T) {
@@ -110,7 +110,7 @@ func TestPublicStatusEnabled(t *testing.T) {
 	}
 	page := string(body)
 	for _, want := range []string{"Acme status", "web-1", "db-1", "Some systems are degraded",
-		"CPU above 90% on web-1", "Powered by Tocsin"} {
+		"CPU above 90% on web-1", "Powered by ServerPulse"} {
 		if !strings.Contains(page, want) {
 			t.Errorf("page missing %q", want)
 		}

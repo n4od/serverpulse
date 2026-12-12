@@ -43,7 +43,7 @@
       <span class="absolute inset-0 rounded-full border-2 border-emerald-400 shadow-[0_0_16px_rgba(77,216,176,0.35)]"></span>
       <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
     </span>
-    <span class="font-mono text-lg font-semibold tracking-wide text-slate-100">tocsin</span>
+    <span class="font-mono text-lg font-semibold tracking-wide text-slate-100">serverpulse</span>
   </div>
 
   <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
@@ -56,7 +56,7 @@
     <p class="mt-2 text-sm text-slate-500">
       Find the one-time token in the hub journal, for example:
     </p>
-    <pre class="mt-2 overflow-x-auto rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-2 font-mono text-[11px] text-emerald-300">journalctl -u tocsin | grep "setup token"</pre>
+    <pre class="mt-2 overflow-x-auto rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-2 font-mono text-[11px] text-emerald-300">journalctl -u serverpulse | grep "setup token"</pre>
 
     <form class="mt-5 space-y-4" onsubmit={submit}>
       <label class="block">

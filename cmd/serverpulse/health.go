@@ -11,13 +11,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/config"
+	"github.com/n4od/serverpulse/internal/config"
 )
 
-// health implements `tocsin health`, a dependency-free liveness probe for
+// health implements `serverpulse health`, a dependency-free liveness probe for
 // Docker and systemd. It queries /healthz on the local listener.
 func health(args []string) error {
-	fs := flag.NewFlagSet("tocsin health", flag.ContinueOnError)
+	fs := flag.NewFlagSet("serverpulse health", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 
 	var (

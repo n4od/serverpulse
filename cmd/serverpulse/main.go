@@ -1,4 +1,4 @@
-// Command tocsin is a lightweight, self-hosted server monitoring hub and agent.
+// Command serverpulse is a lightweight, self-hosted server monitoring hub and agent.
 package main
 
 import (
@@ -13,16 +13,16 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/agent"
-	"github.com/n4od/tocsin-server-monitoring/internal/alerts"
-	"github.com/n4od/tocsin-server-monitoring/internal/auth"
-	"github.com/n4od/tocsin-server-monitoring/internal/config"
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
-	"github.com/n4od/tocsin-server-monitoring/internal/logging"
-	"github.com/n4od/tocsin-server-monitoring/internal/maintenance"
-	"github.com/n4od/tocsin-server-monitoring/internal/server"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
-	"github.com/n4od/tocsin-server-monitoring/internal/version"
+	"github.com/n4od/serverpulse/internal/agent"
+	"github.com/n4od/serverpulse/internal/alerts"
+	"github.com/n4od/serverpulse/internal/auth"
+	"github.com/n4od/serverpulse/internal/config"
+	"github.com/n4od/serverpulse/internal/ingest"
+	"github.com/n4od/serverpulse/internal/logging"
+	"github.com/n4od/serverpulse/internal/maintenance"
+	"github.com/n4od/serverpulse/internal/server"
+	"github.com/n4od/serverpulse/internal/store"
+	"github.com/n4od/serverpulse/internal/version"
 )
 
 func main() {
@@ -30,7 +30,7 @@ func main() {
 		if errors.Is(err, flag.ErrHelp) {
 			return
 		}
-		fmt.Fprintln(os.Stderr, "tocsin:", err)
+		fmt.Fprintln(os.Stderr, "serverpulse:", err)
 		os.Exit(1)
 	}
 }
@@ -67,15 +67,15 @@ func run(args []string) error {
 		printUsage(os.Stdout)
 		return nil
 	default:
-		return fmt.Errorf("unknown command %q (run \"tocsin help\" for usage)", args[0])
+		return fmt.Errorf("unknown command %q (run \"serverpulse help\" for usage)", args[0])
 	}
 }
 
 func printUsage(w *os.File) {
-	fmt.Fprint(w, `Tocsin — lightweight server monitoring.
+	fmt.Fprint(w, `ServerPulse — lightweight server monitoring.
 
 Usage:
-  tocsin <command> [flags]
+  serverpulse <command> [flags]
 
 Commands:
   hub           Run the monitoring hub (API, UI, storage, alerts)
@@ -91,22 +91,22 @@ Commands:
   help          Show this message
 
 Flags (all serving commands):
-  -c, --config PATH       Config file (default: /etc/tocsin/config.yaml, then ./tocsin.yaml)
+  -c, --config PATH       Config file (default: /etc/serverpulse/config.yaml, then ./serverpulse.yaml)
       --data-dir PATH     Override data directory
       --listen ADDR       Override listen address
       --log-level LEVEL   debug | info | warn | error
       --log-format FORMAT text | json
 
 Environment:
-  Every setting can be overridden with TOCSIN_* variables, e.g.
-  TOCSIN_LISTEN=0.0.0.0:8080, TOCSIN_AGENT_HUB_URL, TOCSIN_LOG_FORMAT.
+  Every setting can be overridden with SERVERPULSE_* variables, e.g.
+  SERVERPULSE_LISTEN=0.0.0.0:8080, SERVERPULSE_AGENT_HUB_URL, SERVERPULSE_LOG_FORMAT.
 
-Docs: https://github.com/n4od/tocsin-server-monitoring
+Docs: https://github.com/n4od/serverpulse
 `)
 }
 
 func serve(mode config.Mode, args []string) error {
-	name := "tocsin"
+	name := "serverpulse"
 	if mode != "" {
 		name += " " + mode.String()
 	}
@@ -143,7 +143,7 @@ func serve(mode config.Mode, args []string) error {
 	// means "use whatever the config says" (the run subcommand).
 	if mode != "" && cfg.Mode != mode {
 		if cfg.Path != "" {
-			fmt.Fprintf(os.Stderr, "tocsin: config mode %q overridden by command %q\n", cfg.Mode, mode)
+			fmt.Fprintf(os.Stderr, "serverpulse: config mode %q overridden by command %q\n", cfg.Mode, mode)
 		}
 		cfg.Mode = mode
 	}
@@ -176,7 +176,7 @@ func serve(mode config.Mode, args []string) error {
 		return err
 	}
 
-	logger.Info("starting tocsin",
+	logger.Info("starting serverpulse",
 		"version", version.Version,
 		"mode", cfg.Mode.String(),
 		"config", cfg.Path,

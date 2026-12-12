@@ -1,4 +1,4 @@
-# Contributing to Tocsin
+# Contributing to ServerPulse
 
 Thanks for taking the time to contribute. This project is intentionally small
 and opinionated; the fastest way to get a change merged is to keep it focused
@@ -24,8 +24,8 @@ Requirements:
   metrics are Linux-first)
 
 ```bash
-git clone https://github.com/n4od/tocsin-server-monitoring.git
-cd tocsin-server-monitoring
+git clone https://github.com/n4od/serverpulse.git
+cd serverpulse
 make test
 make run
 ```
@@ -39,7 +39,7 @@ Useful targets:
 | `make cover` | Coverage summary |
 | `make vet` | `go vet` |
 | `make fmt` | Format the tree |
-| `make build` | Build `bin/tocsin` |
+| `make build` | Build `bin/serverpulse` |
 | `make run` | Hub + collector on `127.0.0.1:8080` |
 
 The dashboard is embedded from `internal/web/dist`, so a plain `go build`
@@ -88,7 +88,7 @@ needed to make a feature clean, split it into its own PR.
 ## Testing notes
 
 - Use `t.TempDir()` for SQLite databases; never touch `/var/lib`.
-- Tests must not depend on the host's `TOCSIN_*` environment; clear it when
+- Tests must not depend on the host's `SERVERPULSE_*` environment; clear it when
   testing configuration.
 - The collector tests skip on non-Linux platforms.
 - Prefer table-driven tests for validation and parsing logic.
@@ -96,26 +96,26 @@ needed to make a feature clean, split it into its own PR.
 
 ## Renaming the module
 
-The canonical import path is `github.com/n4od/tocsin-server-monitoring`.
+The canonical import path is `github.com/n4od/serverpulse`.
 If you fork or publish under a different account, update it everywhere:
 
 ```bash
 go mod edit -module github.com/<you>/<repo>
-grep -rl 'github.com/n4od/tocsin-server-monitoring' --include='*.go' . \
-  | xargs sed -i 's#github.com/n4od/tocsin-server-monitoring#github.com/<you>/<repo>#g'
+grep -rl 'github.com/n4od/serverpulse' --include='*.go' . \
+  | xargs sed -i 's#github.com/n4od/serverpulse#github.com/<you>/<repo>#g'
 ```
 
-Also update `deploy/install.sh` (`TOCSIN_REPO` default), `.goreleaser.yaml`,
+Also update `deploy/install.sh` (`SERVERPULSE_REPO` default), `.goreleaser.yaml`,
 the Docker image name in `docker-compose.yml`, and the release workflow.
 
 ## Reporting bugs
 
 Open an issue with:
 
-- Tocsin version (`tocsin version`) and installation method
+- ServerPulse version (`serverpulse version`) and installation method
 - OS and architecture (`uname -a`)
 - The config file with secrets redacted
-- Relevant journal lines (`journalctl -u tocsin --since "1 hour ago"`)
+- Relevant journal lines (`journalctl -u serverpulse --since "1 hour ago"`)
 - What you expected and what happened
 
 Security issues must not be filed publicly — see [SECURITY.md](SECURITY.md).

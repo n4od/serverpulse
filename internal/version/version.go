@@ -37,6 +37,6 @@ func Get() Info {
 
 // String returns a human-readable one-line build description.
 func String() string {
-	return fmt.Sprintf("tocsin %s (commit %s, built %s, %s %s/%s)",
+	return fmt.Sprintf("serverpulse %s (commit %s, built %s, %s %s/%s)",
 		Version, Commit, BuildDate, runtime.Version(), runtime.GOOS, runtime.GOARCH)
 }

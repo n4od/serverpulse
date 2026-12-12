@@ -1,6 +1,6 @@
 # Performance and capacity
 
-Tocsin is designed for the person who owns five to fifty VPSes, not a fleet of
+ServerPulse is designed for the person who owns five to fifty VPSes, not a fleet of
 thousands. This page records how the hub was measured, what the numbers mean,
 and where the first bottleneck appears.
 
@@ -16,20 +16,20 @@ It is opt-in so normal test runs stay fast:
 ```bash
 make loadtest
 # or, without the Makefile:
-TOCSIN_LOADTEST=1 go test ./internal/server -run TestLoadFiftyNodes -v -timeout 30m
+SERVERPULSE_LOADTEST=1 go test ./internal/server -run TestLoadFiftyNodes -v -timeout 30m
 ```
 
 Environment knobs:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `TOCSIN_LOADTEST` | unset | Must be set; otherwise the test skips |
-| `TOCSIN_LOADTEST_NODES` | `50` | Number of simulated agents |
-| `TOCSIN_LOADTEST_INTERVAL` | `10s` | Per-agent report interval |
-| `TOCSIN_LOADTEST_DURATION` | `2m` | How long to generate load |
+| `SERVERPULSE_LOADTEST` | unset | Must be set; otherwise the test skips |
+| `SERVERPULSE_LOADTEST_NODES` | `50` | Number of simulated agents |
+| `SERVERPULSE_LOADTEST_INTERVAL` | `10s` | Per-agent report interval |
+| `SERVERPULSE_LOADTEST_DURATION` | `2m` | How long to generate load |
 
 A 24-hour soak is the same command with
-`TOCSIN_LOADTEST_DURATION=24h`. Run it on hardware comparable to production,
+`SERVERPULSE_LOADTEST_DURATION=24h`. Run it on hardware comparable to production,
 with the data directory on the disk you plan to use, and watch RSS and the
 database file size. The harness fails the run if any request fails or if RSS
 grows by more than 128 MiB.
@@ -95,7 +95,7 @@ The DSN sets these pragmas on every connection:
 | `temp_store` | `MEMORY` | Small sorts stay off disk |
 
 The hourly maintenance pass runs `PRAGMA wal_checkpoint(TRUNCATE)`, so a quiet
-hub does not leave a large WAL file behind. `tocsin backup` uses `VACUUM INTO`,
+hub does not leave a large WAL file behind. `serverpulse backup` uses `VACUUM INTO`,
 which produces a consistent snapshot without stopping the hub.
 
 ## Reading the metrics
@@ -113,6 +113,6 @@ latency p50=48.5ms p95=114.6ms p99=133.5ms heap=1.2MiB rss_start=19.1MiB rss_end
 - `heap` is the live Go heap. `rss` includes the runtime and SQLite page cache.
 - `db` is `page_count × page_size`; compare it across runs to estimate growth.
 
-For a long soak, sample `tocsin health`, `ps -o rss`, and the size of
-`tocsin.db-wal` periodically. Flat memory and predictable WAL size are the pass
+For a long soak, sample `serverpulse health`, `ps -o rss`, and the size of
+`serverpulse.db-wal` periodically. Flat memory and predictable WAL size are the pass
 condition.

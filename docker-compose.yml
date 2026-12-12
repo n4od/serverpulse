@@ -1,26 +1,26 @@
-name: tocsin
+name: serverpulse
 
 services:
-  tocsin:
-    image: ghcr.io/n4od/tocsin-server-monitoring:latest
-    container_name: tocsin
+  serverpulse:
+    image: ghcr.io/n4od/serverpulse:latest
+    container_name: serverpulse
     restart: unless-stopped
     ports:
       # Bind to loopback and terminate TLS in Caddy/nginx. Change to
       # "8080:8080" only if you understand the exposure.
       - "127.0.0.1:8080:8080"
     volumes:
-      - tocsin-data:/var/lib/tocsin
+      - serverpulse-data:/var/lib/serverpulse
     environment:
-      TOCSIN_LOG_FORMAT: json
+      SERVERPULSE_LOG_FORMAT: json
     # Container metrics describe the container, not the host. For real host
     # monitoring run the agent on the host (systemd) and point it at the hub.
     healthcheck:
-      test: ["CMD", "/usr/local/bin/tocsin", "health"]
+      test: ["CMD", "/usr/local/bin/serverpulse", "health"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 10s
 
 volumes:
-  tocsin-data:
+  serverpulse-data:

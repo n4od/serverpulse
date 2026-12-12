@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Info summarises a Tocsin database for `tocsin check` and restore
+// Info summarises a ServerPulse database for `serverpulse check` and restore
 // verification.
 type Info struct {
 	Path          string
@@ -147,7 +147,7 @@ func Inspect(ctx context.Context, path string) (*Info, error) {
 		return nil, fmt.Errorf("inspect schema: %w", err)
 	}
 	if hasMigrations == 0 {
-		return nil, errors.New("not a tocsin database (schema_migrations is missing)")
+		return nil, errors.New("not a serverpulse database (schema_migrations is missing)")
 	}
 	if err := db.QueryRowContext(ctx,
 		`SELECT COALESCE(MAX(version), '') FROM schema_migrations`,

@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
-	"github.com/n4od/tocsin-server-monitoring/internal/version"
+	"github.com/n4od/serverpulse/internal/store"
+	"github.com/n4od/serverpulse/internal/version"
 )
 
 // statusCacheControl keeps the public page cheap to serve while staying fresh
@@ -378,7 +378,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: 12px; }
 <p class="empty">No nodes are being monitored yet.</p>
 {{end}}
 
-<footer>Powered by Tocsin {{.Version}}</footer>
+<footer>Powered by ServerPulse {{.Version}}</footer>
 </main>
 </body>
 </html>

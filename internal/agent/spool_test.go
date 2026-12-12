@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
+	"github.com/n4od/serverpulse/internal/ingest"
 )
 
 func TestSpoolAddTakeRemove(t *testing.T) {

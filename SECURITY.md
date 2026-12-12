@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Tocsin is pre-1.0. Security fixes land on the latest release only.
+ServerPulse is pre-1.0. Security fixes land on the latest release only.
 
 | Version | Supported |
 |---|---|
@@ -15,7 +15,7 @@ Tocsin is pre-1.0. Security fixes land on the latest release only.
 
 Use GitHub's private vulnerability reporting on the repository:
 
-<https://github.com/n4od/tocsin-server-monitoring/security/advisories/new>
+<https://github.com/n4od/serverpulse/security/advisories/new>
 
 Please include:
 
@@ -30,7 +30,7 @@ disclosure; coordinated disclosure is appreciated.
 
 ## Threat model
 
-Tocsin is a self-hosted tool. Its main trust boundaries are:
+ServerPulse is a self-hosted tool. Its main trust boundaries are:
 
 1. **Browser → hub.** Authentication, sessions, CSRF and authorization.
 2. **Agent → hub.** Agent authenticity, replay protection, payload limits.
@@ -53,14 +53,14 @@ Tocsin is a self-hosted tool. Its main trust boundaries are:
   host metrics but no write access outside its state directory.
 - Ingest batch size is capped, but there is no global per-token rate limit.
   A leaked token can fill the raw retention window until it is rotated with
-  `tocsin node token NAME`.
+  `serverpulse node token NAME`.
 
 ## Hardening checklist for operators
 
 - Run behind TLS; never expose plain HTTP beyond loopback.
 - Keep `ProtectSystem=strict` and the other sandboxing directives enabled.
-- Restrict the config file to `root:tocsin` with mode `0640`.
-- Give the data directory `0750` and back it up (`/var/lib/tocsin`).
+- Restrict the config file to `root:serverpulse` with mode `0640`.
+- Give the data directory `0750` and back it up (`/var/lib/serverpulse`).
 - Subscribe to release notifications and read `CHANGELOG.md` before upgrading.
 - Verify release checksums; the installer does this automatically.
 - Use a dedicated monitoring host for the hub so a compromised or dead

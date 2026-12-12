@@ -10,12 +10,12 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/auth"
-	"github.com/n4od/tocsin-server-monitoring/internal/config"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/auth"
+	"github.com/n4od/serverpulse/internal/config"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
-// nodeCommand implements "tocsin node <subcommand>".
+// nodeCommand implements "serverpulse node <subcommand>".
 func nodeCommand(args []string) error {
 	if len(args) == 0 {
 		printNodeUsage(os.Stdout)
@@ -39,16 +39,16 @@ func nodeCommand(args []string) error {
 }
 
 func printNodeUsage(w *os.File) {
-	fmt.Fprint(w, `Tocsin node management.
+	fmt.Fprint(w, `ServerPulse node management.
 
 Usage:
-  tocsin node add [--label k=v ...] NAME   Register a node and print its token
-  tocsin node list                        List nodes and their status
-  tocsin node remove NAME                 Delete a node and all of its data
-  tocsin node token NAME                  Rotate an agent token
+  serverpulse node add [--label k=v ...] NAME   Register a node and print its token
+  serverpulse node list                        List nodes and their status
+  serverpulse node remove NAME                 Delete a node and all of its data
+  serverpulse node token NAME                  Rotate an agent token
 
 Flags (all subcommands):
-  -c, --config PATH     Config file (default: /etc/tocsin/config.yaml, then ./tocsin.yaml)
+  -c, --config PATH     Config file (default: /etc/serverpulse/config.yaml, then ./serverpulse.yaml)
       --data-dir PATH   Override the data directory
 
 The node commands open the hub database directly. Run them on the hub host, or
@@ -100,7 +100,7 @@ func openStore(cfg *config.Config) (*store.Store, error) {
 }
 
 func nodeAdd(args []string) error {
-	fs := flag.NewFlagSet("tocsin node add", flag.ContinueOnError)
+	fs := flag.NewFlagSet("serverpulse node add", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 	common := &commonFlags{}
 	common.register(fs)
@@ -110,7 +110,7 @@ func nodeAdd(args []string) error {
 		return err
 	}
 	if fs.NArg() != 1 {
-		return errors.New("usage: tocsin node add [--label k=v ...] NAME")
+		return errors.New("usage: serverpulse node add [--label k=v ...] NAME")
 	}
 	name := strings.TrimSpace(fs.Arg(0))
 	if name == "" {
@@ -151,12 +151,12 @@ func nodeAdd(args []string) error {
 	fmt.Printf("    hub_url: %s\n", hubURL)
 	fmt.Printf("    token: %q\n", token)
 	fmt.Println()
-	fmt.Println("Start the agent with: tocsin agent -c /etc/tocsin/config.yaml")
+	fmt.Println("Start the agent with: serverpulse agent -c /etc/serverpulse/config.yaml")
 	return nil
 }
 
 func nodeList(args []string) error {
-	fs := flag.NewFlagSet("tocsin node list", flag.ContinueOnError)
+	fs := flag.NewFlagSet("serverpulse node list", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 	common := &commonFlags{}
 	common.register(fs)
@@ -184,7 +184,7 @@ func nodeList(args []string) error {
 		return err
 	}
 	if len(nodes) == 0 {
-		fmt.Println("No nodes registered. Add one with: tocsin node add NAME")
+		fmt.Println("No nodes registered. Add one with: serverpulse node add NAME")
 		return nil
 	}
 
@@ -205,7 +205,7 @@ func nodeList(args []string) error {
 }
 
 func nodeRemove(args []string) error {
-	fs := flag.NewFlagSet("tocsin node remove", flag.ContinueOnError)
+	fs := flag.NewFlagSet("serverpulse node remove", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 	common := &commonFlags{}
 	common.register(fs)
@@ -213,7 +213,7 @@ func nodeRemove(args []string) error {
 		return err
 	}
 	if fs.NArg() != 1 {
-		return errors.New("usage: tocsin node remove NAME")
+		return errors.New("usage: serverpulse node remove NAME")
 	}
 
 	cfg, err := common.load()
@@ -240,7 +240,7 @@ func nodeRemove(args []string) error {
 }
 
 func nodeToken(args []string) error {
-	fs := flag.NewFlagSet("tocsin node token", flag.ContinueOnError)
+	fs := flag.NewFlagSet("serverpulse node token", flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 	common := &commonFlags{}
 	common.register(fs)
@@ -248,7 +248,7 @@ func nodeToken(args []string) error {
 		return err
 	}
 	if fs.NArg() != 1 {
-		return errors.New("usage: tocsin node token NAME")
+		return errors.New("usage: serverpulse node token NAME")
 	}
 
 	cfg, err := common.load()

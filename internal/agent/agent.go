@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/collector"
-	"github.com/n4od/tocsin-server-monitoring/internal/ingest"
+	"github.com/n4od/serverpulse/internal/collector"
+	"github.com/n4od/serverpulse/internal/ingest"
 )
 
 // ErrNoSample is returned when no snapshot has been collected yet.

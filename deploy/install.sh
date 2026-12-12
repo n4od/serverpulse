@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# Tocsin installer for Debian/Ubuntu/RHEL-family Linux servers.
+# ServerPulse installer for Debian/Ubuntu/RHEL-family Linux servers.
 #
-#   curl -fsSL https://raw.githubusercontent.com/n4od/tocsin-server-monitoring/main/deploy/install.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/n4od/serverpulse/main/deploy/install.sh | sudo bash
 #
 # Options:
 #   --version vX.Y.Z   Install a specific release (default: latest)
@@ -12,15 +12,15 @@
 #
 set -euo pipefail
 
-REPO="${TOCSIN_REPO:-n4od/tocsin-server-monitoring}"
-BIN="tocsin"
-SERVICE="tocsin"
+REPO="${SERVERPULSE_REPO:-n4od/serverpulse}"
+BIN="serverpulse"
+SERVICE="serverpulse"
 PREFIX="/usr/local"
-CONFIG_DIR="/etc/tocsin"
-DATA_DIR="/var/lib/tocsin"
+CONFIG_DIR="/etc/serverpulse"
+DATA_DIR="/var/lib/serverpulse"
 SYSTEMD_DIR="/etc/systemd/system"
 
-VERSION="${TOCSIN_VERSION:-}"
+VERSION="${SERVERPULSE_VERSION:-}"
 START=1
 UNINSTALL=0
 
@@ -30,7 +30,7 @@ die()  { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat <<'EOF'
-Tocsin installer
+ServerPulse installer
 
 Usage: install.sh [options]
 
@@ -40,8 +40,8 @@ Usage: install.sh [options]
   -h, --help         Show this help
 
 Environment:
-  TOCSIN_VERSION     Same as --version
-  TOCSIN_REPO        GitHub repository (default: n4od/tocsin-server-monitoring)
+  SERVERPULSE_VERSION     Same as --version
+  SERVERPULSE_REPO        GitHub repository (default: n4od/serverpulse)
 EOF
 }
 
@@ -55,7 +55,7 @@ while (($#)); do
   esac
 done
 
-[[ "$(uname -s)" == "Linux" ]] || die "Tocsin currently supports Linux only"
+[[ "$(uname -s)" == "Linux" ]] || die "ServerPulse currently supports Linux only"
 [[ "$(id -u)" -eq 0 ]] || die "run as root, e.g. curl ... | sudo bash"
 
 if [[ "$UNINSTALL" -eq 1 ]]; then
@@ -87,7 +87,7 @@ if [[ -z "$VERSION" ]]; then
   log "Resolving the latest release"
   VERSION="$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
     "https://github.com/$REPO/releases/latest" | sed -n 's#.*/tag/##p')"
-  [[ -n "$VERSION" ]] || die "could not resolve a release; set TOCSIN_VERSION=vX.Y.Z"
+  [[ -n "$VERSION" ]] || die "could not resolve a release; set SERVERPULSE_VERSION=vX.Y.Z"
 fi
 
 VER="${VERSION#v}"
@@ -115,21 +115,21 @@ log "Installing $BIN $VER ($ARCH)"
 install -d -m 0755 "$PREFIX/bin"
 install -m 0755 "$TMP/$BIN" "$PREFIX/bin/$BIN"
 
-if ! id -u tocsin >/dev/null 2>&1; then
-  log "Creating the tocsin system user"
+if ! id -u serverpulse >/dev/null 2>&1; then
+  log "Creating the serverpulse system user"
   useradd --system --home-dir "$DATA_DIR" --no-create-home \
-    --shell /usr/sbin/nologin tocsin
+    --shell /usr/sbin/nologin serverpulse
 fi
 
 install -d -m 0755 "$CONFIG_DIR"
-install -d -m 0750 -o tocsin -g tocsin "$DATA_DIR"
+install -d -m 0750 -o serverpulse -g serverpulse "$DATA_DIR"
 
 if [[ ! -f "$CONFIG_DIR/config.yaml" ]]; then
   log "Writing default configuration to $CONFIG_DIR/config.yaml"
   cat >"$CONFIG_DIR/config.yaml" <<'EOF'
-# Tocsin configuration. Every key can also be set with TOCSIN_* env vars.
+# ServerPulse configuration. Every key can also be set with SERVERPULSE_* env vars.
 mode: all-in-one          # hub | agent | all-in-one
-data_dir: /var/lib/tocsin
+data_dir: /var/lib/serverpulse
 listen: 127.0.0.1:8080
 
 log_level: info           # debug | info | warn | error
@@ -151,7 +151,7 @@ tls:
   min_version: "1.2"
 
 # Only used in agent mode. Register the node on the hub with:
-#   sudo -u tocsin tocsin node add <name>
+#   sudo -u serverpulse serverpulse node add <name>
 agent:
   hub_url: ""
   token: ""
@@ -170,7 +170,7 @@ retention:
   minute: 720h
   hour: 8760h
 EOF
-  chown root:tocsin "$CONFIG_DIR/config.yaml"
+  chown root:serverpulse "$CONFIG_DIR/config.yaml"
   chmod 0640 "$CONFIG_DIR/config.yaml"
 else
   log "Keeping existing configuration at $CONFIG_DIR/config.yaml"
@@ -179,23 +179,23 @@ fi
 log "Installing systemd unit"
 cat >"$SYSTEMD_DIR/$SERVICE.service" <<'EOF'
 [Unit]
-Description=Tocsin server monitoring
-Documentation=https://github.com/n4od/tocsin-server-monitoring
+Description=ServerPulse server monitoring
+Documentation=https://github.com/n4od/serverpulse
 Wants=network-online.target
 After=network-online.target
 
 [Service]
 Type=simple
-User=tocsin
-Group=tocsin
-ExecStart=/usr/local/bin/tocsin run --config /etc/tocsin/config.yaml
+User=serverpulse
+Group=serverpulse
+ExecStart=/usr/local/bin/serverpulse run --config /etc/serverpulse/config.yaml
 Restart=on-failure
 RestartSec=5s
 
 # Filesystem layout.
-StateDirectory=tocsin
+StateDirectory=serverpulse
 StateDirectoryMode=0750
-ConfigurationDirectory=tocsin
+ConfigurationDirectory=serverpulse
 ConfigurationDirectoryMode=0755
 
 # Hardening. The collector only needs to read /proc, /sys and the
@@ -247,7 +247,7 @@ if [[ "$START" -eq 1 ]]; then
     exit 1
   fi
 
-  log "Tocsin $VER is running."
+  log "ServerPulse $VER is running."
   log "Open http://127.0.0.1:8080 (or the address in $CONFIG_DIR/config.yaml)."
   log "For remote access, configure TLS or put Caddy/nginx in front."
   log "Logs: journalctl -u $SERVICE -f"

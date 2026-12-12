@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 func TestBackupRestoreRoundTrip(t *testing.T) {
@@ -29,7 +29,7 @@ func TestBackupRestoreRoundTrip(t *testing.T) {
 		t.Fatalf("restore: %v", err)
 	}
 
-	st, err := store.Open(filepath.Join(dir, "tocsin.db"))
+	st, err := store.Open(filepath.Join(dir, "serverpulse.db"))
 	if err != nil {
 		t.Fatalf("open restored: %v", err)
 	}

@@ -1,6 +1,6 @@
-// Package config loads, merges and validates Tocsin configuration.
+// Package config loads, merges and validates ServerPulse configuration.
 //
-// Precedence is: built-in defaults, then the YAML file, then TOCSIN_*
+// Precedence is: built-in defaults, then the YAML file, then SERVERPULSE_*
 // environment variables, then command-line flags (applied by the caller).
 package config
 
@@ -174,11 +174,11 @@ type Config struct {
 }
 
 // Default returns the built-in configuration. Defaults are safe for a local
-// trial run; the installer writes production values under /etc/tocsin.
+// trial run; the installer writes production values under /etc/serverpulse.
 func Default() *Config {
 	return &Config{
 		Mode:      ModeAllInOne,
-		DataDir:   "/var/lib/tocsin",
+		DataDir:   "/var/lib/serverpulse",
 		Listen:    "127.0.0.1:8080",
 		LogLevel:  "info",
 		LogFormat: "text",
@@ -249,7 +249,7 @@ func resolvePath(path string) (string, error) {
 		}
 		return path, nil
 	}
-	for _, candidate := range []string{"/etc/tocsin/config.yaml", "tocsin.yaml"} {
+	for _, candidate := range []string{"/etc/serverpulse/config.yaml", "serverpulse.yaml"} {
 		if _, err := os.Stat(candidate); err == nil {
 			return candidate, nil
 		}
@@ -281,94 +281,94 @@ func decodeConfig(r io.Reader, cfg *Config) error {
 	return nil
 }
 
-// applyEnv overlays TOCSIN_* environment variables on cfg.
+// applyEnv overlays SERVERPULSE_* environment variables on cfg.
 func (c *Config) applyEnv(lookup func(string) (string, bool)) error {
 	str := func(key string, dst *string) {
 		if v, ok := lookup(key); ok {
 			*dst = strings.TrimSpace(v)
 		}
 	}
-	str("TOCSIN_DATA_DIR", &c.DataDir)
-	str("TOCSIN_LISTEN", &c.Listen)
-	str("TOCSIN_PUBLIC_URL", &c.PublicURL)
-	str("TOCSIN_LOG_LEVEL", &c.LogLevel)
-	str("TOCSIN_LOG_FORMAT", &c.LogFormat)
+	str("SERVERPULSE_DATA_DIR", &c.DataDir)
+	str("SERVERPULSE_LISTEN", &c.Listen)
+	str("SERVERPULSE_PUBLIC_URL", &c.PublicURL)
+	str("SERVERPULSE_LOG_LEVEL", &c.LogLevel)
+	str("SERVERPULSE_LOG_FORMAT", &c.LogFormat)
 
-	if v, ok := lookup("TOCSIN_MODE"); ok {
+	if v, ok := lookup("SERVERPULSE_MODE"); ok {
 		c.Mode = Mode(strings.TrimSpace(v))
 	}
 
-	str("TOCSIN_TLS_DOMAIN", &c.TLS.Domain)
-	str("TOCSIN_TLS_EMAIL", &c.TLS.Email)
-	str("TOCSIN_TLS_CERT_FILE", &c.TLS.CertFile)
-	str("TOCSIN_TLS_KEY_FILE", &c.TLS.KeyFile)
-	str("TOCSIN_TLS_MIN_VERSION", &c.TLS.MinVersion)
-	if err := envBool(lookup, "TOCSIN_TLS_ENABLED", &c.TLS.Enabled); err != nil {
+	str("SERVERPULSE_TLS_DOMAIN", &c.TLS.Domain)
+	str("SERVERPULSE_TLS_EMAIL", &c.TLS.Email)
+	str("SERVERPULSE_TLS_CERT_FILE", &c.TLS.CertFile)
+	str("SERVERPULSE_TLS_KEY_FILE", &c.TLS.KeyFile)
+	str("SERVERPULSE_TLS_MIN_VERSION", &c.TLS.MinVersion)
+	if err := envBool(lookup, "SERVERPULSE_TLS_ENABLED", &c.TLS.Enabled); err != nil {
 		return err
 	}
-	if err := envBool(lookup, "TOCSIN_TLS_ACME", &c.TLS.ACME); err != nil {
+	if err := envBool(lookup, "SERVERPULSE_TLS_ACME", &c.TLS.ACME); err != nil {
 		return err
 	}
-	if err := envBool(lookup, "TOCSIN_TLS_ACME_STAGING", &c.TLS.ACMEStaging); err != nil {
-		return err
-	}
-
-	str("TOCSIN_AGENT_HUB_URL", &c.Agent.HubURL)
-	str("TOCSIN_AGENT_TOKEN", &c.Agent.Token)
-	if err := envBool(lookup, "TOCSIN_AGENT_INSECURE_SKIP_VERIFY", &c.Agent.InsecureSkipVerify); err != nil {
-		return err
-	}
-	if err := envDuration(lookup, "TOCSIN_AGENT_INTERVAL", &c.Agent.Interval); err != nil {
-		return err
-	}
-	if err := envDuration(lookup, "TOCSIN_AGENT_REQUEST_TIMEOUT", &c.Agent.RequestTimeout); err != nil {
-		return err
-	}
-	if err := envInt(lookup, "TOCSIN_AGENT_BUFFER_MAX_SAMPLES", &c.Agent.BufferMaxSamples); err != nil {
+	if err := envBool(lookup, "SERVERPULSE_TLS_ACME_STAGING", &c.TLS.ACMEStaging); err != nil {
 		return err
 	}
 
-	if err := envDuration(lookup, "TOCSIN_HUB_OFFLINE_AFTER", &c.Hub.OfflineAfter); err != nil {
+	str("SERVERPULSE_AGENT_HUB_URL", &c.Agent.HubURL)
+	str("SERVERPULSE_AGENT_TOKEN", &c.Agent.Token)
+	if err := envBool(lookup, "SERVERPULSE_AGENT_INSECURE_SKIP_VERIFY", &c.Agent.InsecureSkipVerify); err != nil {
+		return err
+	}
+	if err := envDuration(lookup, "SERVERPULSE_AGENT_INTERVAL", &c.Agent.Interval); err != nil {
+		return err
+	}
+	if err := envDuration(lookup, "SERVERPULSE_AGENT_REQUEST_TIMEOUT", &c.Agent.RequestTimeout); err != nil {
+		return err
+	}
+	if err := envInt(lookup, "SERVERPULSE_AGENT_BUFFER_MAX_SAMPLES", &c.Agent.BufferMaxSamples); err != nil {
 		return err
 	}
 
-	if err := envDuration(lookup, "TOCSIN_AUTH_SESSION_TTL", &c.Auth.SessionTTL); err != nil {
-		return err
-	}
-	if err := envDuration(lookup, "TOCSIN_AUTH_BOOTSTRAP_TTL", &c.Auth.BootstrapTTL); err != nil {
-		return err
-	}
-	if err := envInt(lookup, "TOCSIN_AUTH_LOGIN_MAX_ATTEMPTS", &c.Auth.LoginMaxAttempts); err != nil {
-		return err
-	}
-	if err := envDuration(lookup, "TOCSIN_AUTH_LOGIN_WINDOW", &c.Auth.LoginWindow); err != nil {
-		return err
-	}
-	if err := envDuration(lookup, "TOCSIN_AUTH_LOCKOUT", &c.Auth.Lockout); err != nil {
+	if err := envDuration(lookup, "SERVERPULSE_HUB_OFFLINE_AFTER", &c.Hub.OfflineAfter); err != nil {
 		return err
 	}
 
-	if err := envDuration(lookup, "TOCSIN_ALERTS_EVALUATE_EVERY", &c.Alerts.EvaluateEvery); err != nil {
+	if err := envDuration(lookup, "SERVERPULSE_AUTH_SESSION_TTL", &c.Auth.SessionTTL); err != nil {
 		return err
 	}
-	str("TOCSIN_ALERTS_DEADMAN_URL", &c.Alerts.DeadmanURL)
-	if err := envDuration(lookup, "TOCSIN_ALERTS_DEADMAN_EVERY", &c.Alerts.DeadmanEvery); err != nil {
+	if err := envDuration(lookup, "SERVERPULSE_AUTH_BOOTSTRAP_TTL", &c.Auth.BootstrapTTL); err != nil {
 		return err
 	}
-	str("TOCSIN_ALERTS_QUIET_HOURS", &c.Alerts.QuietHours)
-
-	if err := envDuration(lookup, "TOCSIN_RETENTION_RAW", &c.Retention.Raw); err != nil {
+	if err := envInt(lookup, "SERVERPULSE_AUTH_LOGIN_MAX_ATTEMPTS", &c.Auth.LoginMaxAttempts); err != nil {
 		return err
 	}
-	if err := envDuration(lookup, "TOCSIN_RETENTION_MINUTE", &c.Retention.Minute); err != nil {
+	if err := envDuration(lookup, "SERVERPULSE_AUTH_LOGIN_WINDOW", &c.Auth.LoginWindow); err != nil {
 		return err
 	}
-	if err := envDuration(lookup, "TOCSIN_RETENTION_HOUR", &c.Retention.Hour); err != nil {
+	if err := envDuration(lookup, "SERVERPULSE_AUTH_LOCKOUT", &c.Auth.Lockout); err != nil {
 		return err
 	}
 
-	str("TOCSIN_STATUS_TITLE", &c.Status.Title)
-	if err := envBool(lookup, "TOCSIN_STATUS_ENABLED", &c.Status.Enabled); err != nil {
+	if err := envDuration(lookup, "SERVERPULSE_ALERTS_EVALUATE_EVERY", &c.Alerts.EvaluateEvery); err != nil {
+		return err
+	}
+	str("SERVERPULSE_ALERTS_DEADMAN_URL", &c.Alerts.DeadmanURL)
+	if err := envDuration(lookup, "SERVERPULSE_ALERTS_DEADMAN_EVERY", &c.Alerts.DeadmanEvery); err != nil {
+		return err
+	}
+	str("SERVERPULSE_ALERTS_QUIET_HOURS", &c.Alerts.QuietHours)
+
+	if err := envDuration(lookup, "SERVERPULSE_RETENTION_RAW", &c.Retention.Raw); err != nil {
+		return err
+	}
+	if err := envDuration(lookup, "SERVERPULSE_RETENTION_MINUTE", &c.Retention.Minute); err != nil {
+		return err
+	}
+	if err := envDuration(lookup, "SERVERPULSE_RETENTION_HOUR", &c.Retention.Hour); err != nil {
+		return err
+	}
+
+	str("SERVERPULSE_STATUS_TITLE", &c.Status.Title)
+	if err := envBool(lookup, "SERVERPULSE_STATUS_ENABLED", &c.Status.Enabled); err != nil {
 		return err
 	}
 	return nil
@@ -454,7 +454,7 @@ func (c *Config) Validate() error {
 				errs = append(errs, fmt.Errorf("agent.hub_url %q must be an absolute http(s) URL", c.Agent.HubURL))
 			}
 			if strings.TrimSpace(c.Agent.Token) == "" {
-				errs = append(errs, errors.New("agent.token is required in agent mode (create one with \"tocsin node add\")"))
+				errs = append(errs, errors.New("agent.token is required in agent mode (create one with \"serverpulse node add\")"))
 			}
 		}
 		if c.Agent.Interval.Duration() < time.Second {
@@ -594,5 +594,5 @@ func (c *Config) EnsureDirs() error {
 
 // DBPath returns the SQLite database location.
 func (c *Config) DBPath() string {
-	return filepath.Join(c.DataDir, "tocsin.db")
+	return filepath.Join(c.DataDir, "serverpulse.db")
 }

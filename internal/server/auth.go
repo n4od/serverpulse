@@ -15,16 +15,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/n4od/tocsin-server-monitoring/internal/auth"
-	"github.com/n4od/tocsin-server-monitoring/internal/store"
+	"github.com/n4od/serverpulse/internal/auth"
+	"github.com/n4od/serverpulse/internal/store"
 )
 
 const (
-	sessionCookieName = "tocsin_session"
+	sessionCookieName = "serverpulse_session"
 	maxAuthBodyBytes  = 64 << 10
 	totpPendingPrefix = "auth.totp_pending."
 	totpPendingTTL    = 10 * time.Minute
-	totpIssuer        = "Tocsin"
+	totpIssuer        = "ServerPulse"
 )
 
 type sessionContextKey struct{}
