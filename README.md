@@ -68,6 +68,28 @@ You do **not** need to know how to code to use ServerPulse.
 
 ### Option 1 — Docker (easiest)
 
+**Requirements:** Docker installed and running.
+
+<details>
+<summary>Don't have Docker? Install it</summary>
+
+Ubuntu / Debian:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y docker.io
+sudo systemctl enable --now docker
+```
+
+Optional — run Docker without `sudo` (log out and back in afterwards):
+
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+Other systems: see <https://docs.docker.com/engine/install/>.
+</details>
+
 Run this on the computer that will show the dashboard:
 
 ```bash
@@ -77,6 +99,11 @@ docker run -d --name serverpulse -p 127.0.0.1:8080:8080 -v serverpulse-data:/var
 Done. Now jump to [Open the dashboard](#open-the-dashboard).
 
 ### Option 2 — One-line installer (recommended)
+
+**Requirements:** a Linux server with systemd (Ubuntu, Debian, Rocky, Alma…)
+and `sudo` access.
+
+Nothing to install — systemd is already part of those distributions.
 
 Run this on your server:
 
@@ -89,8 +116,7 @@ writes the config, and starts the service.
 
 ![One-command install](docs/install.png)
 
-> **This needs systemd** (the service manager on Ubuntu, Debian, Rocky, Alma…).
-> If you instead see *"System has not been booted with systemd"*, see
+> If you see *"System has not been booted with systemd"*, see
 > [Troubleshooting](#troubleshooting).
 
 Check it is running:
@@ -103,7 +129,25 @@ Now jump to [Open the dashboard](#open-the-dashboard).
 
 ### Option 3 — From source
 
-You need **Go 1.27 or newer**.
+**Requirements:** Go 1.27 or newer and `git`.
+
+<details>
+<summary>Don't have them? Install them</summary>
+
+```bash
+# git (Ubuntu / Debian)
+sudo apt-get update
+sudo apt-get install -y git
+
+# Go 1.27 for 64-bit Intel/AMD Linux (on ARM servers use linux-arm64)
+curl -fsSL https://go.dev/dl/go1.27.4.linux-amd64.tar.gz -o /tmp/go.tar.gz
+sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf /tmp/go.tar.gz
+export PATH="$PATH:/usr/local/go/bin"
+echo 'export PATH="$PATH:/usr/local/go/bin"' >> ~/.bashrc
+```
+
+All versions are listed at <https://go.dev/dl/>.
+</details>
 
 ```bash
 git clone https://github.com/n4od/serverpulse.git
